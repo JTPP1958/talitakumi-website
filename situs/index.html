@@ -27,8 +27,9 @@ a{color:var(--bata);text-underline-offset:.2em;text-decoration-thickness:1px}
 @media(min-width:900px){.wadah{padding:0 2.5rem}}
 .draf{font-size:var(--s);color:var(--redup);border-bottom:1px solid var(--garis);padding:.35rem 0}
 header{position:sticky;top:0;z-index:5;background:var(--kertas);border-bottom:2px solid var(--tinta)}
-.atas{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:4.25rem}
-.merek{color:var(--tinta);text-decoration:none;font-weight:800;font-size:clamp(.58rem,2.8vw,.78rem);line-height:1.45}
+.atas{display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:4.25rem}
+.merek{color:var(--tinta);text-decoration:none;font-weight:800;font-size:.74rem;line-height:1.35;display:flex;align-items:center;gap:.6rem}
+.merek img{flex:none}
 .merek span{display:block;font-weight:600;font-size:.92em;color:var(--redup)}
 #tombol-menu{font:600 var(--d) PJS,system-ui,sans-serif;background:none;color:var(--tinta);border:1px solid var(--tinta);border-radius:3px;min-height:44px;padding:0 1rem;cursor:pointer}
 nav{display:none;border-top:1px solid var(--garis)}
@@ -93,7 +94,7 @@ footer{border-top:2px solid var(--tinta);padding:2rem 0 3rem;font-size:var(--s)}
 <div class="draf"><div class="wadah">Draft usulan untuk Sidang Majelis. Semua isi masih contoh.</div></div>
 <header><div class="wadah">
   <div class="atas">
-    <a class="merek" href="#beranda"><span>GEREJA MASEHI INJILI DI TIMOR</span>JEMAAT TALITAKUMI PASIR PANJANG</a>
+    <a class="merek" href="#beranda"><img src="logo.png" alt="Logo Jemaat Talitakumi Pasir Panjang" width="36" height="48"><div><span>GEREJA MASEHI INJILI DI TIMOR</span>JEMAAT TALITAKUMI PASIR PANJANG</div></a>
     <button id="tombol-menu" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <nav id="menu">
