@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft v2: Website GMIT Talitakumi Pasir Panjang</title>
+<style>
+:root{
+  --latar:#FFF8F0; --kartu:#FFFFFF; --peach:#FBE3D3; --sage:#DCE8D6; --aksen:#9C4029; --tinta:#43302B; --redup:#6E5A53; --garis:#43302B1F;
+  /* Skala huruf rasio 1,2 di HP dan 1,25 di layar lebar, dasar 17px */
+  --t-kecil:.833rem; --t-dasar:1rem; --t-h3:1.2rem; --t-h2:1.44rem; --t-h1:2.074rem;
+  /* Jarak kelipatan 8px */
+  --j1:.5rem; --j2:1rem; --j3:1.5rem; --j4:2rem; --j6:3rem; --j8:4rem;
+  --judul:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media(min-width:900px){:root{--t-kecil:.8rem;--t-h3:1.25rem;--t-h2:1.953rem;--t-h1:3.052rem}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17px}
+body{background:var(--latar);color:var(--tinta);font:var(--t-dasar)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:var(--judul);line-height:1.2;text-wrap:balance}
+h1{font-size:var(--t-h1)} h2{font-size:var(--t-h2)} h3{font-size:var(--t-h3)}
+p{max-width:65ch;text-wrap:pretty}
+a{color:var(--aksen)}
+.wadah{width:100%;max-width:1080px;margin:0 auto;padding:0 var(--j3)}
+.draf{background:var(--tinta);color:var(--latar);text-align:center;font-size:var(--t-kecil);padding:var(--j1) var(--j2)}
+header{position:sticky;top:0;z-index:5;background:var(--latar);border-bottom:1px solid var(--garis)}
+.atas{display:flex;align-items:center;justify-content:space-between;gap:var(--j2);min-height:4rem}
+.merek{font-family:var(--judul);font-weight:700;font-size:var(--t-h3);color:var(--tinta);text-decoration:none;line-height:1.1}
+.merek small{display:block;font:400 var(--t-kecil) system-ui,sans-serif;color:var(--redup)}
+#tombol-menu{font:600 var(--t-dasar) inherit;font-family:system-ui,sans-serif;background:var(--peach);color:var(--tinta);border:0;border-radius:999px;padding:var(--j1) var(--j2);min-height:44px;cursor:pointer}
+nav{display:none;flex-direction:column;padding-bottom:var(--j2)}
+nav.buka{display:flex}
+nav a{color:var(--tinta);text-decoration:none;padding:.65rem var(--j2);border-radius:999px}
+nav a[aria-current="page"]{background:var(--peach);font-weight:600}
+@media(min-width:1000px){
+  .atas{display:contents}
+  header .wadah{display:flex;align-items:center;justify-content:space-between;min-height:4.5rem}
+  #tombol-menu{display:none}
+  nav{display:flex;flex-direction:row;padding:0}
+  nav a{padding:var(--j1) .7rem;font-size:.9rem}
+}
+main{min-height:60vh}
+section.halaman{display:none;padding:var(--j6) 0}
+section.halaman.aktif{display:block}
+.blok{margin-top:var(--j8)}
+.kepala{margin-bottom:var(--j3)}
+.kepala p{color:var(--redup);margin-top:var(--j1)}
+.grid{display:grid;gap:var(--j2);grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.dua{display:grid;gap:var(--j3)}
+@media(min-width:800px){.dua{grid-template-columns:1.4fr 1fr;align-items:stretch}}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:1rem;padding:var(--j3)}
+.peach{background:var(--peach);border-color:transparent}
+.sage{background:var(--sage);border-color:transparent}
+.label{display:inline-block;background:var(--sage);border-radius:999px;font-size:var(--t-kecil);font-weight:600;padding:.1rem .7rem;margin-bottom:var(--j1)}
+.sage .label,.peach .label{background:var(--kartu)}
+.jam{font-family:var(--judul);font-size:var(--t-h2);color:var(--aksen);line-height:1.2;margin-bottom:var(--j1)}
+.redup{color:var(--redup);font-size:var(--t-kecil)}
+.tombol{display:inline-flex;align-items:center;min-height:44px;background:var(--aksen);color:#fff;border:1px solid var(--aksen);border-radius:999px;padding:var(--j1) var(--j3);font:600 var(--t-dasar) system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.tombol.garis{background:transparent;color:var(--aksen)}
+.aksi{display:flex;flex-wrap:wrap;gap:var(--j1);margin-top:var(--j3)}
+.foto{aspect-ratio:4/3;border-radius:.75rem;background:var(--peach);border:2px dashed #43302B40;display:grid;place-items:center;text-align:center;font-size:var(--t-kecil);color:var(--redup);padding:var(--j1);margin-bottom:var(--j2)}
+.qris{aspect-ratio:1;max-width:12rem;margin:0 auto var(--j2)}
+.daftar{list-style:none}
+.daftar li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--j1) var(--j2);padding:var(--j2) 0;border-bottom:1px solid var(--garis)}
+.daftar li:last-child{border-bottom:0}
+label{display:block;font-weight:600;margin-top:var(--j2)}
+input,textarea,select{width:100%;font:var(--t-dasar) system-ui,sans-serif;color:var(--tinta);background:var(--latar);border:1px solid #43302B66;border-radius:.6rem;padding:.65rem .8rem;margin-top:.25rem}
+textarea{min-height:9rem;resize:vertical}
+footer{background:var(--peach);padding:var(--j6) 0;font-size:var(--t-kecil)}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="draf">DRAFT USULAN untuk Sidang Majelis. Semua isi masih contoh.</div>
+<header><div class="wadah">
+  <div class="atas">
+    <a class="merek" href="#beranda">GMIT Talitakumi<small>Jemaat Pasir Panjang</small></a>
+    <button id="tombol-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav id="menu">
+    <a href="#beranda">Beranda</a><a href="#warta">Warta</a><a href="#ibadah">Ibadah</a><a href="#renungan">Renungan</a><a href="#persembahan">Persembahan</a><a href="#layanan">Layanan</a><a href="#galeri">Galeri</a><a href="#tentang">Tentang</a>
+  </nav>
+</div></header>
+
+<main class="wadah">
+
+<section class="halaman" id="beranda">
+  <div class="dua">
+    <div class="kartu peach">
+      <span class="label">Markus 5:41</span>
+      <h1>Talita kum: bangunlah!</h1>
+      <p style="margin-top:var(--j2)">Rumah digital Jemaat Talitakumi Pasir Panjang.</p>
+      <div class="aksi"><a class="tombol" href="#ibadah">Tonton siaran langsung</a><a class="tombol garis" href="#warta">Warta minggu ini</a></div>
+    </div>
+    <div class="kartu sage">
+      <span class="label">Ibadah terdekat</span>
+      <div class="jam">Minggu, 00.00 WITA</div>
+      <p>[Tanggal]<br>[Pelayan firman]<br>[Tempat]</p>
+    </div>
+  </div>
+
+  <div class="blok">
+    <div class="kepala"><h2>Jadwal ibadah minggu ini</h2></div>
+    <div class="grid">
+      <div class="kartu"><span class="label">Minggu pagi</span><div class="jam">00.00</div>[Pelayan firman]<br>[Tempat]</div>
+      <div class="kartu"><span class="label">Minggu sore</span><div class="jam">00.00</div>[Pelayan firman]<br>[Tempat]</div>
+      <div class="kartu"><span class="label">Sekolah Minggu</span><div class="jam">00.00</div>[Tempat]</div>
+    </div>
+  </div>
+
+  <div class="blok">
+    <div class="kepala"><h2>Pengumuman penting</h2></div>
+    <div class="kartu"><ul class="daftar">
+      <li><span><strong>[Judul pengumuman]</strong><br><span class="redup">[Tanggal]</span></span><a href="#warta">Selengkapnya</a></li>
+      <li><span><strong>[Judul pengumuman]</strong><br><span class="redup">[Tanggal]</span></span><a href="#warta">Selengkapnya</a></li>
+    </ul></div>
+  </div>
+
+  <div class="blok">
+    <div class="kepala"><h2>Renungan minggu ini</h2></div>
+    <div class="kartu"><h3>[Judul renungan]</h3><p>[Dua atau tiga kalimat pembuka renungan.]</p><p class="redup">Ditulis oleh [nama], dikurasi [nama pendeta]</p><div class="aksi"><a class="tombol garis" href="#renungan">Baca renungan</a></div></div>
+  </div>
+</section>
+
+<section class="halaman" id="warta">
+  <div class="kepala"><h1>Warta jemaat</h1><p>Warta terbaru dan arsip yang bisa diunduh.</p></div>
+  <div class="grid">
+    <div class="kartu peach"><span class="label">Akan datang</span><h3>Warta Minggu, [tanggal]</h3><div class="aksi"><a class="tombol" href="#warta">Baca</a><a class="tombol garis" href="#warta">Unduh PDF</a></div></div>
+    <div class="kartu sage"><span class="label">Sedang berjalan</span><h3>Warta Minggu, [tanggal]</h3><div class="aksi"><a class="tombol" href="#warta">Baca</a><a class="tombol garis" href="#warta">Unduh PDF</a></div></div>
+  </div>
+  <div class="blok">
+    <div class="kepala"><h2>Arsip warta</h2></div>
+    <div class="kartu">
+      <label for="tahun" style="margin-top:0">Tahun</label>
+      <select id="tahun"><option>2027</option><option>2026</option></select>
+      <ul class="daftar">
+        <li><span>Warta [tanggal]</span><a href="#warta">Unduh PDF</a></li>
+        <li><span>Warta [tanggal]</span><a href="#warta">Unduh PDF</a></li>
+        <li><span>Warta [tanggal]</span><a href="#warta">Unduh PDF</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="halaman" id="ibadah">
+  <div class="kepala"><h1>Ibadah &amp; kegiatan</h1></div>
+  <div class="dua">
+    <div class="kartu"><div class="foto" style="aspect-ratio:16/9">Siaran langsung YouTube</div><h3>[Ibadah, tanggal]</h3><div class="aksi"><a class="tombol" href="#ibadah">Buka di YouTube</a></div></div>
+    <div class="kartu"><h3>Kegiatan sepekan</h3><ul class="daftar">
+      <li><span>[Hari] 00.00<br><span class="redup">[Kegiatan, tempat]</span></span></li>
+      <li><span>[Hari] 00.00<br><span class="redup">[Kegiatan, tempat]</span></span></li>
+      <li><span>[Hari] 00.00<br><span class="redup">[Kegiatan, tempat]</span></span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="halaman" id="renungan">
+  <div class="kepala"><h1>Renungan &amp; artikel</h1><p>Renungan harian atau mingguan, termasuk tulisan jemaat yang sudah dikurasi pendeta.</p></div>
+  <div class="grid">
+    <div class="kartu"><span class="label">Tulisan jemaat</span><h3>[Judul]</h3><p>[Kalimat pembuka]</p><p class="redup">[Nama penulis]</p></div>
+    <div class="kartu"><span class="label">Pendeta</span><h3>[Judul]</h3><p>[Kalimat pembuka]</p><p class="redup">[Nama]</p></div>
+    <div class="kartu"><span class="label">Artikel</span><h3>[Judul]</h3><p>[Kalimat pembuka]</p><p class="redup">[Nama]</p></div>
+  </div>
+  <div class="blok">
+    <div class="kepala"><h2>Kirim renunganmu</h2><p>Tulisan tidak langsung tayang. Pendeta membaca dan memilih setiap minggu.</p></div>
+    <form class="kartu" id="form-renungan">
+      <label for="nama" style="margin-top:0">Nama</label><input id="nama" maxlength="80" required>
+      <label for="kontak">Nomor WhatsApp (tidak ditayangkan)</label><input id="kontak" inputmode="tel" maxlength="20" required>
+      <label for="judul">Judul</label><input id="judul" maxlength="120" required>
+      <label for="isi">Renungan</label><textarea id="isi" maxlength="6000" required></textarea>
+      <div class="aksi"><button class="tombol" type="submit">Kirim untuk dikurasi</button></div>
+      <p id="hasil" role="status" style="margin-top:var(--j2)"></p>
+    </form>
+  </div>
+</section>
+
+<section class="halaman" id="persembahan">
+  <div class="kepala"><h1>Persembahan</h1><p>Pilih jenis persembahan, lalu pindai QRIS-nya. Pastikan nama penerima yang muncul adalah nama resmi jemaat.</p></div>
+  <div class="grid">
+    <div class="kartu" style="text-align:center"><div class="foto qris">QRIS resmi</div><h3>[Persembahan syukur]</h3></div>
+    <div class="kartu" style="text-align:center"><div class="foto qris">QRIS resmi</div><h3>[Persepuluhan]</h3></div>
+    <div class="kartu" style="text-align:center"><div class="foto qris">QRIS resmi</div><h3>[Pembangunan]</h3></div>
+    <div class="kartu" style="text-align:center"><div class="foto qris">QRIS resmi</div><h3>[Diakonia]</h3></div>
+  </div>
+  <div class="blok">
+    <div class="kepala"><h2>Laporan keuangan</h2><p>Ringkasan yang sudah disetujui Majelis.</p></div>
+    <div class="kartu"><ul class="daftar">
+      <li><span>Laporan [bulan tahun]</span><a href="#persembahan">Unduh PDF</a></li>
+      <li><span>Laporan [bulan tahun]</span><a href="#persembahan">Unduh PDF</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="halaman" id="layanan">
+  <div class="kepala"><h1>Layanan jemaat</h1><p>Unduh formulir, cetak, isi, lalu bawa ke kantor gereja.</p></div>
+  <div class="dua">
+    <div class="kartu"><h3>Template surat</h3><ul class="daftar">
+      <li><span>[Permohonan baptisan]</span><a href="#layanan">Unduh</a></li>
+      <li><span>[Katekisasi dan sidi]</span><a href="#layanan">Unduh</a></li>
+      <li><span>[Pemberkatan nikah]</span><a href="#layanan">Unduh</a></li>
+      <li><span>[Surat pindah jemaat]</span><a href="#layanan">Unduh</a></li>
+    </ul></div>
+    <div class="kartu sage"><h3>Jadwal kantor gereja</h3><ul class="daftar">
+      <li><span>Senin sampai Jumat</span><span>00.00 – 00.00</span></li>
+      <li><span>Sabtu</span><span>00.00 – 00.00</span></li>
+    </ul><p style="margin-top:var(--j2)">WhatsApp: [nomor sekretariat]</p></div>
+  </div>
+</section>
+
+<section class="halaman" id="galeri">
+  <div class="kepala"><h1>Arsip pelayanan</h1><p>Album ibadah dan kegiatan per tahun, sekaligus bahan kaleidoskop akhir tahun.</p></div>
+  <div class="grid">
+    <div class="kartu"><div class="foto">Foto sampul</div><h3>[Nama kegiatan]</h3><p class="redup">[Tanggal] · [unit pelayanan]</p></div>
+    <div class="kartu"><div class="foto">Foto sampul</div><h3>[Nama kegiatan]</h3><p class="redup">[Tanggal] · [unit pelayanan]</p></div>
+    <div class="kartu"><div class="foto">Foto sampul</div><h3>[Nama kegiatan]</h3><p class="redup">[Tanggal] · [unit pelayanan]</p></div>
+  </div>
+</section>
+
+<section class="halaman" id="tentang">
+  <div class="kepala"><h1>Tentang &amp; kontak</h1></div>
+  <div class="dua">
+    <div class="kartu"><div class="foto">Foto gedung gereja</div><p>[Sejarah singkat jemaat]</p></div>
+    <div class="kartu peach"><h3>Kontak</h3><p>[Alamat lengkap], Pasir Panjang, Kupang<br>[Nomor WhatsApp]</p></div>
+  </div>
+  <div class="blok"><div class="grid">
+    <div class="kartu"><h3>Pendeta</h3>[Nama]</div>
+    <div class="kartu"><h3>Majelis Jemaat Harian</h3>[Nama dan jabatan]</div>
+    <div class="kartu"><h3>Unit pelayanan</h3>[Daftar UPP dan kategorial]</div>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wadah">GMIT Jemaat Talitakumi Pasir Panjang. Mockup untuk presentasi, belum ditayangkan.</div></footer>
+
+<script>
+var tombol=document.getElementById('tombol-menu'), menu=document.getElementById('menu');
+function aturMenu(buka){menu.classList.toggle('buka',buka);tombol.setAttribute('aria-expanded',buka);tombol.textContent=buka?'Tutup':'Menu'}
+tombol.addEventListener('click',function(){aturMenu(!menu.classList.contains('buka'))});
+function tampil(){
+  var id=location.hash.slice(1), halaman=document.querySelectorAll('section.halaman');
+  if(!Array.prototype.some.call(halaman,function(s){return s.id===id})) id='beranda';
+  halaman.forEach(function(s){s.classList.toggle('aktif',s.id===id)});
+  menu.querySelectorAll('a').forEach(function(a){a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  aturMenu(false); window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',tampil); tampil();
+document.getElementById('form-renungan').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('hasil').textContent='Ini mockup: tulisan tidak dikirim atau disimpan.';
+});
+</script>
+</body>
+</html>
