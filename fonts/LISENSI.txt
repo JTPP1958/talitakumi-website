@@ -1,0 +1,4 @@
+Plus Jakarta Sans
+Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+Lisensi: SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL)
+Sebelum website ditayangkan: sertakan teks lengkap lisensi (file OFL.txt dari repo di atas).
