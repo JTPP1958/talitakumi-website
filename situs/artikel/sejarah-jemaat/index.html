@@ -156,13 +156,9 @@
 </div>
 </main>
 <footer><div class="wadah">GMIT Jemaat Talitakumi Pasir Panjang. Foto: arsip jemaat dan Multimedia Talitakumi.</div></footer>
+<script src="../../bagikan.js"></script>
 <script>
-document.getElementById('bagikan').addEventListener('click',function(){
-  var kabar=document.getElementById('kabar'), alamat=location.href.split('#')[0];
-  if(navigator.share){navigator.share({title:document.querySelector('h1').textContent,url:alamat}).catch(function(){});return}
-  if(navigator.clipboard) navigator.clipboard.writeText(alamat).then(function(){kabar.textContent='Tautan disalin.'},function(){kabar.textContent=alamat});
-  else kabar.textContent=alamat;
-});
+
 
 (function(){
   var d=document.querySelectorAll('.rumah');
