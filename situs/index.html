@@ -117,7 +117,7 @@ footer{border-top:2px solid var(--tinta);padding:2rem 0 3rem;font-size:var(--s)}
     </div>
   </div>
   <div class="pita"><div class="wadah">
-    <div><strong id="minggu-ini">Setiap hari Minggu</strong><br>Ibadah pagi 07.00 WITA, disiarkan langsung</div>
+    <div><strong id="minggu-ini">Setiap hari Minggu</strong><br><span id="jam-ini">Ibadah pagi 07.00 WITA, disiarkan langsung</span></div>
     <a class="tombol" href="https://www.youtube.com/@MultimediaTalitakumi/streams" target="_blank" rel="noopener">Tonton di YouTube</a>
   </div></div>
 </section>
@@ -131,7 +131,7 @@ footer{border-top:2px solid var(--tinta);padding:2rem 0 3rem;font-size:var(--s)}
     <div>
       <div class="baris"><span class="jam">07.00</span><div><h3>Ibadah Minggu Pagi</h3><span class="kecil">Gedung gereja dan siaran langsung</span></div></div>
       <div class="baris"><span class="jam">17.00</span><div><h3>Ibadah Minggu Sore</h3><span class="kecil">Gedung gereja</span></div></div>
-      <p class="kecil" style="margin-top:1rem">Jam bisa berubah pada hari raya gerejawi. Ikuti pengumuman dalam warta jemaat.</p>
+      <p class="kecil" style="margin-top:1rem">Ibadah hari raya gerejawi punya jadwal sendiri. Jamnya diumumkan menjelang hari raya.</p>
     </div>
   </div>
   <div class="rubrik">
@@ -148,7 +148,7 @@ footer{border-top:2px solid var(--tinta);padding:2rem 0 3rem;font-size:var(--s)}
     <div><a href="https://www.youtube.com/@MultimediaTalitakumi/streams" target="_blank" rel="noopener"><img class="foto" style="aspect-ratio:16/9" src="foto/altar.webp" width="1400" height="933" loading="lazy" alt="Meja altar dengan Alkitab terbuka di gereja Talitakumi"></a><div class="aksi"><a class="tombol" href="https://www.youtube.com/@MultimediaTalitakumi/streams" target="_blank" rel="noopener">Buka di YouTube</a></div></div>
   </div>
   <div class="rubrik">
-    <div><h2>Hari Raya 2027</h2></div>
+    <div><h2>Hari Raya 2027</h2><p>Jam ibadah diumumkan tersendiri.</p></div>
     <div>
       <div class="baris"><span class="kiri">7 Februari</span><div><h3>Minggu Sengsara I</h3></div></div>
       <div class="baris"><span class="kiri">26 Maret</span><div><h3>Jumat Agung</h3></div></div>
@@ -265,6 +265,9 @@ if('IntersectionObserver' in window){
   var w=new Date(Date.now()+8*3600000), h=w.getUTCDay(), maju=h===0?(w.getUTCHours()<12?0:7):7-h;
   w.setUTCDate(w.getUTCDate()+maju);
   document.getElementById('minggu-ini').textContent='Minggu, '+w.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  // Hari raya yang jatuh pada hari Minggu: jamnya tidak mengikuti jadwal mingguan. Tambah tanggal di sini tiap tahun.
+  var raya={'2027-03-28':'Paskah','2027-05-16':'Pentakosta'}[w.toISOString().slice(0,10)];
+  if(raya) document.getElementById('jam-ini').textContent='Hari Raya '+raya+'. Jam ibadah diumumkan tersendiri.';
 })();
 </script>
 </body>
