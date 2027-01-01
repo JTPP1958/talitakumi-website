@@ -1,0 +1,47 @@
+/* Halaman cerita sejarah: mulai gelap seperti album lama, berakhir terang. */
+.kisah{background:#241612;color:#FBE9DD;--garis-kisah:#FBE3D340;--samar:#D9BFB1}
+.kisah .babak{max-width:1120px;margin:0 auto;padding:5rem 1.25rem}
+@media(min-width:900px){.kisah .babak{padding:6rem 2.5rem}}
+.kisah p{font-size:var(--m);line-height:1.6;max-width:34ch}
+.kisah p+p{margin-top:1.25rem}
+.kisah figcaption{color:var(--samar);max-width:48ch}
+.kisah img{display:block;width:100%;height:auto}
+.kisah h2{font-size:var(--xl);line-height:1.08;margin-bottom:1.5rem}
+.kisah .tahun{display:block;font-size:var(--d);font-weight:600;letter-spacing:0;color:#F0A98F;margin-bottom:.75rem}
+.pembuka-kisah{position:relative;display:flex;align-items:flex-end;min-height:92vh;min-height:92svh;overflow:hidden}
+.pembuka-kisah>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:52% 40%}
+.pembuka-kisah::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#241612 4%,#241612CC 34%,#24161200 75%)}
+.pembuka-kisah>div{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:8rem 1.25rem 3.5rem}
+@media(min-width:900px){.pembuka-kisah>div{padding-left:2.5rem;padding-right:2.5rem}}
+.pembuka-kisah h1{font-size:var(--xxl);line-height:1;letter-spacing:-.04em}
+.pembuka-kisah p{margin-top:1.25rem}
+/* Teks dan denah berdampingan di layar lebar */
+.ukur{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:800px){.ukur{grid-template-columns:1fr 1fr;gap:4rem}}
+.denah{margin:0}
+.denah svg{display:block;width:100%;max-width:32rem;height:auto;overflow:visible}
+.denah rect{fill:none;stroke:var(--garis-kisah);stroke-width:.08}
+.denah .kini{stroke:#F0A98F;stroke-width:.18;fill:#F0A98F1F}
+.foto-kisah{display:grid;gap:2rem 1.25rem;margin-top:3.5rem;align-items:start}
+@media(min-width:800px){.foto-kisah.dua{grid-template-columns:1fr 1fr}.foto-kisah.timpang{grid-template-columns:1.9fr 1fr}.foto-kisah.tiga{grid-template-columns:repeat(3,1fr)}}
+.lebar-penuh{margin:0}
+.lebar-penuh img{max-height:92vh;object-fit:cover}
+.lebar-penuh figcaption{max-width:1120px;margin:.75rem auto 0;padding:0 1.25rem}
+@media(min-width:900px){.lebar-penuh figcaption{padding:0 2.5rem}}
+.ayat{font-size:var(--xxl);font-weight:800;line-height:1.02;letter-spacing:-.04em;max-width:none!important;margin:4rem 0 1rem}
+.kisah p.ayat{font-size:var(--xxl);line-height:1.02}
+.kisah.terang{background:var(--kertas);color:var(--tinta);--garis-kisah:#35241F59;--samar:var(--redup)}
+.terang .denah .kini{stroke:var(--bata);fill:#9C40291A}
+.kisah .tahun{font-variant-numeric:tabular-nums}
+.terang .tahun{color:var(--bata)}
+.penutup{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+.penutup h2{margin:2.5rem 0 .75rem}
+.penutup p+p{margin-top:1rem}
+.penutup .sumber{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--garis);font-size:var(--s);color:var(--redup)}
+.foto-kisah.satu{max-width:52rem}
+.foto-kisah.tegak{max-width:44rem;grid-template-columns:1fr 1fr}
+/* Denah tergambar sekali saat terlihat */
+@media(prefers-reduced-motion:no-preference){
+  .js .denah .kini{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+  .js .denah.tampil .kini{stroke-dashoffset:0;fill-opacity:1;transition:stroke-dashoffset 1.8s ease,fill-opacity .8s ease 1.4s}
+}
