@@ -78,6 +78,7 @@ figcaption{font-size:var(--s);color:var(--redup);margin-top:.5rem}
 .pita strong{font-size:var(--m);font-weight:800}
 .album{display:grid;gap:.5rem;grid-template-columns:repeat(2,1fr);align-content:start}
 @media(min-width:800px){.album{grid-template-columns:repeat(3,1fr)}}
+.album.dua{grid-template-columns:repeat(2,1fr)}
 .album a{display:block}
 .baris .kecil{display:block;line-height:1.5;margin-top:.25rem}
 .sejarah p+p{margin-top:1rem}
