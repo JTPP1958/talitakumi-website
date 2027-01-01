@@ -106,3 +106,7 @@ section.menyusul .rubrik{padding:1.5rem 0}
 .artikel details{margin-top:1.5rem}
 .artikel .sumber{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--garis);font-size:var(--s);color:var(--redup)}
 .kembali{font-size:var(--d);font-weight:600;white-space:nowrap}
+.baris.satu{display:block}
+.misi{margin:1rem 0 0;padding-left:1.4rem}
+.misi li{padding:.35rem 0}
+.baris a{overflow-wrap:anywhere}
