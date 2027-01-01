@@ -2,190 +2,81 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Ruang kerja multimedia</title>
-<meta name="claude:search" content="Halaman kerja tim multimedia gereja. Menampilkan minggu gerejawi yang sedang berjalan dengan warna liturginya, daftar kerja minggu itu, peta satu tahun yang bisa ditekan per tanggal, dan arti tiap warna.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-/* Mengikuti gaya situs gereja: Plus Jakarta Sans, kertas hangat, aksen bata */
-@font-face{font-family:PJS;font-weight:400;font-display:swap;src:url(../fonts/PlusJakartaSans-Regular.ttf),url(fonts/PlusJakartaSans-Regular.ttf)}
-@font-face{font-family:PJS;font-weight:600;font-display:swap;src:url(../fonts/PlusJakartaSans-SemiBold.ttf),url(fonts/PlusJakartaSans-SemiBold.ttf)}
-@font-face{font-family:PJS;font-weight:800;font-display:swap;src:url(../fonts/PlusJakartaSans-ExtraBold.ttf),url(fonts/PlusJakartaSans-ExtraBold.ttf)}
-:root{color-scheme:light;--kertas:#FFF8F0;--tinta:#35241F;--redup:#6E5A53;--bata:#9C4029;--peach:#FBE3D3;--garis:#35241F2E}
-*{box-sizing:border-box;min-width:0;margin:0}
-body{background:var(--kertas);color:var(--tinta);font:400 16px/1.55 PJS,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(1.7rem,4vw,2.5rem)}
-.wadah{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
-button{font:600 1rem PJS,system-ui,sans-serif;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--bata);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<title>Multimedia Talitakumi | GMIT Jemaat Talitakumi Pasir Panjang</title>
+<meta name="description" content="Tim pelayanan multimedia Jemaat Talitakumi Pasir Panjang: siaran ibadah, foto, desain, dan arsip jemaat.">
+<meta property="og:title" content="Multimedia Talitakumi">
+<meta property="og:description" content="Tim pelayanan multimedia Jemaat Talitakumi Pasir Panjang: siaran ibadah, foto, desain, dan arsip jemaat.">
+<meta property="og:image" content="https://gmittalitakumi.org/foto/tutup-tahun-2.webp">
+<link rel="stylesheet" href="../gaya.css?v=2">
 </head>
 <body>
+<div class="draf"><div class="wadah">Situs ini masih disiapkan. Sebagian isi menyusul.</div></div>
+<header><div class="wadah"><div class="atas" style="width:100%">
+  <a class="merek" href="../"><img src="../logo.png" alt="Logo Jemaat Talitakumi Pasir Panjang" width="36" height="48"><div><span>GEREJA MASEHI INJILI DI TIMOR</span>JEMAAT TALITAKUMI PASIR PANJANG</div></a>
+  <a class="kembali" href="../">Beranda</a>
+</div></div></header>
+<main class="wadah">
 
-<style>
-header .wadah{display:flex;align-items:center;gap:.75rem;padding-block:.8rem}
-header strong{display:block;font-weight:800;line-height:1.2}
-header span{font-size:.85rem;color:var(--redup)}
-#minggu{transition:background .25s,color .25s;border-block:2px solid var(--tinta)}
-#minggu .wadah{display:grid;gap:2rem;padding-block:clamp(1.5rem,4vw,3rem)}
-#minggu h1{font-size:clamp(2.3rem,7vw,4.6rem);line-height:1;letter-spacing:-.04em}
-#tanggal{font-weight:600;font-size:1.15rem;margin-bottom:.75rem}
-#arti{margin-top:1rem;font-size:1.1rem;max-width:44ch}
-#ciri{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:1.25rem;font-weight:600}
-#catatan{margin-top:1rem;max-width:52ch;font-size:.95rem}
-.geser{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem}
-.geser button{min-height:46px;padding:0 1.1rem;background:transparent;border:2px solid currentColor;border-radius:3px}
-@media(max-width:600px){.geser{flex-wrap:nowrap;gap:.4rem}.geser button{flex:1 1 auto;padding:0 .2rem;font-size:clamp(.85rem,4.1vw,1rem);white-space:nowrap}}
-.kerja{background:#fff;color:var(--tinta);border:2px solid var(--tinta);padding:1.25rem 1.4rem;align-self:start}
-.kerja h3{font-size:1.3rem;margin-bottom:.5rem}
-.kerja label{display:flex;align-items:center;gap:.9rem;min-height:52px;border-top:1px solid var(--garis);font-weight:600;cursor:pointer}
-.kerja input{width:24px;height:24px;accent-color:var(--bata);flex:none}
-.kerja input:checked+span{text-decoration:line-through;color:var(--redup)}
-.kerja p{font-size:.85rem;color:var(--redup);border-top:1px solid var(--garis);padding-top:.75rem}
-@media(min-width:900px){#minggu .wadah{grid-template-columns:1.7fr 1fr;gap:3rem}}
-</style>
-<header><div class="wadah">
-  <img src="logo.png" alt="Lambang GMIT dengan nama Jemaat Talitakumi Pasir Panjang" width="36" height="48">
-  <div><strong>Ruang Kerja Multimedia</strong><span>Jemaat Talitakumi Pasir Panjang</span></div>
-</div></header>
+<section class="bagian">
+  <div class="judul"><h1>Multimedia Talitakumi</h1><p>Kami tim pelayanan multimedia Jemaat Talitakumi Pasir Panjang. Sehari-hari kami dipanggil MUDA.</p></div>
+  <figure style="margin-bottom:3rem"><img class="foto" src="../foto/tutup-tahun-2.webp" width="1200" height="800" alt="Seorang juru kamera berdiri di antara bangku jemaat, merekam paduan suara"><figcaption>Merekam paduan suara pada ibadah tutup tahun 2026.</figcaption></figure>
+</section>
 
-<main>
-<section id="minggu" aria-live="polite"><div class="wadah">
+<div class="rubrik">
+  <div><h2>Yang kami kerjakan</h2></div>
   <div>
-    <p id="tanggal"></p>
-    <h1 id="nama">Minggu ini</h1>
-    <p id="arti"></p>
-    <div id="ciri"></div>
-    <p id="catatan"></p>
-    <div class="geser"><button id="mundur">Sebelumnya</button><button id="kini">Minggu ini</button><button id="maju">Berikutnya</button></div>
+    <div class="baris"><span class="kiri">Siaran</span><div><h3>Ibadah Minggu pagi, langsung di YouTube</h3><span class="kecil">Rekamannya bisa ditonton lagi kapan saja</span></div></div>
+    <div class="baris"><span class="kiri">Foto dan video</span><div><h3>Ibadah, hari raya, dan kegiatan jemaat</h3></div></div>
+    <div class="baris"><span class="kiri">Desain</span><div><h3>Slide ibadah, banner, dan gambar untuk media sosial</h3></div></div>
+    <div class="baris"><span class="kiri">Arsip</span><div><h3>Foto lama dan cerita jemaat</h3><span class="kecil">Dikumpulkan supaya tidak hilang</span></div></div>
   </div>
-  <div class="kerja"><h3>Yang perlu dibuat</h3><div id="daftar"></div><p>Centang hanya tersimpan di perangkat ini.</p></div>
-</div></section>
+</div>
 
-<style>
-#setahun{padding-block:clamp(2rem,6vw,4rem)}
-#setahun .ket{font-size:.95rem;margin:-.75rem 0 1.25rem}
-.ket u{font-weight:800;text-underline-offset:3px}
-#setahun h2+p,#warna h2+p,#nanti h2+p{color:var(--redup);margin:.6rem 0 1.5rem;max-width:60ch}
-.bln{display:grid;grid-template-columns:5.4rem 1fr;gap:.75rem;align-items:center;padding:.3rem 0}
-.bln>b{font-size:1.15rem;line-height:1.15}
-.bln small{display:block;font-weight:600;font-size:.8rem;color:var(--bata);letter-spacing:0}
-.tgl{display:flex;gap:4px;flex-wrap:wrap}
-.tgl button{flex:1 1 34px;max-width:52px;min-height:46px;padding:0;border:1px solid #35241F55;border-radius:3px;text-align:center;line-height:1.15}
-.tgl button span{display:none}
-.tgl button[aria-pressed=true]{outline:4px solid var(--bata);outline-offset:1px;position:relative}
-.tgl .besar{text-decoration:underline;text-underline-offset:3px;font-weight:800}
-@media(min-width:900px){
-  .bln{grid-template-columns:8.5rem 1fr}
-  .tgl{flex-wrap:nowrap}
-  .tgl button{flex:1 1 0;max-width:none;min-height:60px;padding:.4rem .6rem;text-align:start;font-size:1.05rem;overflow:hidden}
-  .tgl button span{display:block;font-size:.82rem;font-weight:600;line-height:1.2}
-  .tgl .besar{text-decoration:none}
-  #setahun .ket{display:none}
-}
-</style>
-<section id="setahun"><div class="wadah">
-  <h2>Setahun dalam satu pandangan</h2>
-  <p>Setiap kotak satu hari ibadah. Warnanya adalah warna liturgi. Tekan kotak untuk melihat detailnya di atas.</p>
-  <p class="ket">Angka <u>bergaris bawah</u>: hari raya, HUT, atau ibadah di luar hari Minggu.</p>
-  <div id="peta"></div>
-</div></section>
+<div class="rubrik">
+  <div><h2>Tonton dan baca</h2></div>
+  <div>
+    <a class="cerita" href="../artikel/sejarah-jemaat/"><img class="foto" src="../foto/lama-depan.webp" width="600" height="400" loading="lazy" alt=""><div><h3>Enam Kali Empat Meter</h3><span class="kecil">Cerita sejarah jemaat, dengan foto-foto lama</span></div></a>
+    <a class="cerita" href="../artikel/malam-tutup-tahun-2026/"><img class="foto" src="../foto/tutup-tahun-4.webp" width="600" height="400" loading="lazy" alt=""><div><h3>Malam Tutup Tahun 2026</h3><span class="kecil">Foto dan rekaman ibadah</span></div></a>
+    <div class="baris"><span class="kiri">YouTube</span><div><h3><a href="https://www.youtube.com/watch?v=1UXHhxVaFNc" target="_blank" rel="noopener">Film pendek Bulan Keluarga 2025</a></h3><span class="kecil">49 menit</span></div></div>
+    <div class="baris"><span class="kiri">YouTube</span><div><h3><a href="https://www.youtube.com/watch?v=_32zUL1azBo" target="_blank" rel="noopener">Mengapa simbol ikan dan warna ungu?</a></h3><span class="kecil">4 menit</span></div></div>
+    <div class="aksi"><a class="tombol" href="https://www.youtube.com/@MultimediaTalitakumi" target="_blank" rel="noopener">Buka kanal YouTube</a></div>
+  </div>
+</div>
 
-<style>
-#warna{background:var(--peach);padding-block:clamp(2rem,6vw,4rem)}
-#kamus{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
-#kamus i{display:block;height:64px;border:1px solid #35241F55;margin-bottom:.7rem}
-@media(max-width:600px){#kamus>div{display:grid;grid-template-columns:72px 1fr;column-gap:1rem}#kamus i{grid-row:1/4;height:100%;min-height:72px;margin:0}}
-#kamus h3{font-size:1.15rem;letter-spacing:-.01em}
-#kamus b{display:block;font-weight:600;font-size:.92rem;margin:.2rem 0}
-#kamus p{font-size:.95rem}
-#nanti{padding-block:clamp(2rem,6vw,4rem)}
-#nanti li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1.5rem;padding:.9rem 0;border-top:1px solid var(--garis)}
-#nanti ul{list-style:none;padding:0;max-width:760px}
-#nanti strong{font-weight:600;font-size:1.1rem}
-#nanti li span{color:var(--redup)}
-footer{border-top:2px solid var(--tinta);padding:1.5rem 0 2.5rem;font-size:.88rem;color:var(--redup)}
-</style>
-<section id="warna"><div class="wadah">
-  <h2>Arti setiap warna</h2>
-  <p>Untuk dicek sebelum mendesain thumbnail, story, dan slide.</p>
-  <div id="kamus"></div>
-</div></section>
+<div class="rubrik" id="arsip">
+  <div><h2>Punya foto lama gereja?</h2></div>
+  <div>
+    <p>Mungkin ada di album keluarga: ibadah, sidi, pernikahan, atau kerja bakti di halaman gereja. Foto dari HP pun boleh.</p>
+    <p style="margin-top:1rem">Kirim lewat pesan Instagram ke <a href="https://www.instagram.com/pelayanmultimedia/" target="_blank" rel="noopener">@pelayanmultimedia</a>, dan sertakan:</p>
+    <ul class="misi">
+      <li>kira-kira tahun berapa dan acara apa</li>
+      <li>siapa saja yang ada di foto, kalau masih ingat</li>
+      <li>siapa pemilik fotonya, dan apakah boleh ditampilkan di website</li>
+    </ul>
+  </div>
+</div>
 
-<section id="nanti"><div class="wadah">
-  <h2>Menyusul di ruang kerja ini</h2>
-  <p>Diisi satu per satu.</p>
-  <ul>
-    <li><strong>Arsip tata ibadah</strong><span>Indeks sudah ada, belum dihubungkan</span></li>
-    <li><strong>Template thumbnail dan story</strong><span>Menunggu file PSD</span></li>
-    <li><strong>SOP tim</strong><span>Belum ditulis</span></li>
-  </ul>
-</div></section>
+<div class="rubrik">
+  <div><h2>Mau ikut melayani?</h2></div>
+  <div>
+    <p>Kalau tertarik dengan kamera, suara, desain, menulis, atau merapikan arsip, sapa kami sesudah ibadah atau kirim pesan di Instagram.</p>
+    <div class="aksi"><a class="tombol" href="https://www.instagram.com/pelayanmultimedia/" target="_blank" rel="noopener">Kirim pesan di Instagram</a></div>
+  </div>
+</div>
+
+<div class="rubrik" id="kontak">
+  <div><h2>Ikuti kami</h2></div>
+  <div>
+    <div class="baris"><span class="kiri">Instagram multimedia</span><div><h3><a href="https://www.instagram.com/pelayanmultimedia/" target="_blank" rel="noopener">@pelayanmultimedia</a></h3></div></div>
+    <div class="baris"><span class="kiri">Instagram jemaat</span><div><h3><a href="https://www.instagram.com/gmittalitakumikupang/" target="_blank" rel="noopener">@gmittalitakumi<wbr>kupang</a></h3></div></div>
+    <div class="baris"><span class="kiri">TikTok</span><div><h3><a href="https://www.tiktok.com/@pelayanmultimedia" target="_blank" rel="noopener">@pelayanmultimedia</a></h3></div></div>
+    <div class="baris"><span class="kiri">YouTube</span><div><h3><a href="https://www.youtube.com/@MultimediaTalitakumi" target="_blank" rel="noopener">Multimedia Talitakumi</a></h3></div></div>
+  </div>
+</div>
+
 </main>
-<footer><div class="wadah">Data dari peta minggu gerejawi 2027. Untuk mengubah isi, edit berkas data.js.</div></footer>
-
-<script src="data.js"></script>
-<script>
-{
-  const $ = i => document.getElementById(i), K = window.KALENDER, M = window.MASA;
-  const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-  const gelap = h => { const [r,g,b] = [1,3,5].map(i => parseInt(h.slice(i,i+2),16)); return r*.299+g*.587+b*.114 < 140; };
-  const pecah = t => t.split('-').map(Number);
-  const pendek = n => (n.split(' / ')[1] || n).replace(/^Hari Raya |^Minggu (?!sesudah)/,'').replace(/^ke-(\d+) sesudah Pentakosta/,'Ke-$1').replace(/ \(.*\)/,'');
-  const el = (t, teks, kelas) => { const e = document.createElement(t); if (teks) e.textContent = teks; if (kelas) e.className = kelas; return e; };
-  const kini = (() => {
-    const d = new Date(), t = [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
-    const i = K.findIndex(x => x.tgl >= t); return i < 0 ? K.length - 1 : i;
-  })();
-  let simpan = {}; try { simpan = JSON.parse(localStorage.getItem('kerja-2027')) || {}; } catch (e) {}
-  let pilih = kini;
-
-  const tombol = [];
-  BULAN.forEach((nama, b) => {
-    const isi = K.map((x, i) => [x, i]).filter(([x]) => pecah(x.tgl)[1] === b + 1);
-    const baris = el('div', '', 'bln'), judul = el('b', nama.slice(0,3)), t = el('div', '', 'tgl');
-    const tema = isi.find(([x]) => x.bulan);
-    if (tema) judul.append(el('small', tema[0].bulan));
-    isi.forEach(([x, i]) => {
-      const w = M[x.masa].warna, k = el('button', String(pecah(x.tgl)[2]));
-      k.style.background = w; k.style.color = gelap(w) ? '#fff' : '#35241F';
-      k.append(el('span', pendek(x.nama)));
-      k.setAttribute('aria-label', pecah(x.tgl)[2] + ' ' + nama + ', ' + x.nama);
-      if (x.hari !== 'Minggu' || /Hari Raya|HUT/.test(x.nama)) k.classList.add('besar');
-      k.onclick = () => { buka(i); $('minggu').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
-      tombol[i] = k; t.append(k);
-    });
-    baris.append(judul, t); $('peta').append(baris);
-  });
-
-  for (const [nama, m] of Object.entries(M)) {
-    if (!m.lambang) continue;
-    const d = el('div'), i = el('i'); i.style.background = m.warna2 ? `linear-gradient(90deg,${m.warna} 60%,${m.warna2} 60%)` : m.warna;
-    d.append(i, el('h3', nama), el('b', m.namaWarna + '. ' + m.lambang), el('p', m.arti)); $('kamus').append(d);
-  }
-
-  function buka(i) {
-    pilih = Math.max(0, Math.min(K.length - 1, i));
-    const x = K[pilih], m = M[x.masa], [th, bl, tg] = pecah(x.tgl);
-    $('minggu').style.background = m.warna; $('minggu').style.color = gelap(m.warna) ? '#fff' : '#35241F';
-    $('tanggal').textContent = x.hari + ', ' + tg + ' ' + BULAN[bl-1] + ' ' + th + (pilih === kini ? ' (terdekat)' : '');
-    $('nama').textContent = x.nama; $('arti').textContent = m.arti;
-    $('ciri').replaceChildren(...[['Warna', m.namaWarna], ['Lambang', m.lambang], ['Sakramen', x.sakramen], ['Bulan', x.bulan], ['Tema', x.tema], ['Ayat', x.ayat]].filter(c => c[1]).map(c => el('span', c[0] + ': ' + c[1])));
-    $('catatan').textContent = x.catatan ? 'Catatan: ' + x.catatan : '';
-    $('daftar').replaceChildren(...(x.kerja || '').split(' + ').filter(Boolean).map(k => {
-      const kunci = x.tgl + '|' + k.toLowerCase(), l = el('label'), c = el('input');
-      c.type = 'checkbox'; c.checked = !!simpan[kunci];
-      c.onchange = () => { if (c.checked) simpan[kunci] = 1; else delete simpan[kunci]; try { localStorage.setItem('kerja-2027', JSON.stringify(simpan)); } catch (e) {} };
-      l.append(c, el('span', k[0].toUpperCase() + k.slice(1))); return l;
-    }));
-    tombol.forEach((t, n) => t.setAttribute('aria-pressed', n === pilih));
-    $('mundur').disabled = pilih === 0; $('maju').disabled = pilih === K.length - 1;
-  }
-  $('mundur').onclick = () => buka(pilih - 1); $('maju').onclick = () => buka(pilih + 1); $('kini').onclick = () => buka(kini);
-  buka(kini);
-}
-</script>
+<footer><div class="wadah">GMIT Jemaat Talitakumi Pasir Panjang. Foto: Multimedia Talitakumi. <a href="kerja/">Ruang kerja tim</a></div></footer>
 </body>
 </html>
