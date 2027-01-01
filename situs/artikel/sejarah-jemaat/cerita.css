@@ -15,13 +15,11 @@
 @media(min-width:900px){.pembuka-kisah>div{padding-left:2.5rem;padding-right:2.5rem}}
 .pembuka-kisah h1{font-size:var(--xxl);line-height:1;letter-spacing:-.04em}
 .pembuka-kisah p{margin-top:1.25rem}
-/* Teks dan denah berdampingan di layar lebar */
+/* Teks dan gambar rumah berdampingan di layar lebar */
 .ukur{display:grid;gap:2.5rem;align-items:center}
 @media(min-width:800px){.ukur{grid-template-columns:1fr 1fr;gap:4rem}}
-.denah{margin:0}
-.denah svg{display:block;width:100%;max-width:32rem;height:auto;overflow:visible}
-.denah rect{fill:none;stroke:var(--garis-kisah);stroke-width:.08}
-.denah .kini{stroke:#F0A98F;stroke-width:.18;fill:#F0A98F1F}
+.rumah{margin:0}
+.rumah svg{display:block;width:100%;height:auto}
 .foto-kisah{display:grid;gap:2rem 1.25rem;margin-top:3.5rem;align-items:start}
 @media(min-width:800px){.foto-kisah.dua{grid-template-columns:1fr 1fr}.foto-kisah.timpang{grid-template-columns:1.9fr 1fr}.foto-kisah.tiga{grid-template-columns:repeat(3,1fr)}}
 .lebar-penuh{margin:0}
@@ -31,7 +29,6 @@
 .ayat{font-size:var(--xxl);font-weight:800;line-height:1.02;letter-spacing:-.04em;max-width:none!important;margin:4rem 0 1rem}
 .kisah p.ayat{font-size:var(--xxl);line-height:1.02}
 .kisah.terang{background:var(--kertas);color:var(--tinta);--garis-kisah:#35241F59;--samar:var(--redup)}
-.terang .denah .kini{stroke:var(--bata);fill:#9C40291A}
 .kisah .tahun{font-variant-numeric:tabular-nums}
 .terang .tahun{color:var(--bata)}
 .penutup{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
@@ -40,8 +37,8 @@
 .penutup .sumber{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--garis);font-size:var(--s);color:var(--redup)}
 .foto-kisah.satu{max-width:52rem}
 .foto-kisah.tegak{max-width:44rem;grid-template-columns:1fr 1fr}
-/* Denah tergambar sekali saat terlihat */
+/* Rumah tersusun dari tanah ke atap sekali saat terlihat */
 @media(prefers-reduced-motion:no-preference){
-  .js .denah .kini{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
-  .js .denah.tampil .kini{stroke-dashoffset:0;fill-opacity:1;transition:stroke-dashoffset 1.8s ease,fill-opacity .8s ease 1.4s}
+  .js .rumah .lapis{opacity:0;transform:translateY(-8px)}
+  .js .rumah.tampil .lapis{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.3,1);transition-delay:calc(var(--n)*.32s)}
 }
