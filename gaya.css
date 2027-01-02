@@ -93,7 +93,9 @@ figcaption{font-size:var(--s);color:var(--redup);margin-top:.5rem}
 .kain img{display:block;width:100%;height:auto}
 .pita.berkain .wadah{padding-left:6.25rem;min-height:5rem}
 @media(min-width:900px){.kain{left:2.5rem;width:5.5rem}.pita.berkain .wadah{padding-left:9.25rem}}
-.pita .tombol{display:flex;width:max-content;min-height:44px;margin-top:.6rem;border-radius:999px;gap:.6rem}
+.pita .tombol{display:flex;width:max-content;min-height:44px;margin-top:.6rem}
+/* Semua tombol YouTube: lonjong dengan ikon play */
+.tombol.yt{border-radius:999px;gap:.6rem}
 @media(min-width:800px){.pita .tombol{position:absolute;right:2.5rem;top:50%;transform:translateY(-50%);margin:0}}
 .album{display:grid;gap:.5rem;grid-template-columns:repeat(2,1fr);align-content:start}
 @media(min-width:800px){.album{grid-template-columns:repeat(3,1fr)}}
