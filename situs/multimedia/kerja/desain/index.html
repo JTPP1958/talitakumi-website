@@ -60,14 +60,14 @@ figcaption b{font-weight:600}
     <label>Tema<textarea name="tema" rows="2" maxlength="140"></textarea></label>
     <label>Bacaan Alkitab<input name="ayat" maxlength="60"></label>
     <div class="baris"><label>Jam Live<input name="jamLive" maxlength="5"></label><label>Jam Pagi<input name="jamPagi" maxlength="5"></label><label>Jam Sore<input name="jamSore" maxlength="5"></label></div>
-    <p class="ket">Kata WITA ditambahkan otomatis.</p>
+    <p class="ket">Kata WITA ditambahkan otomatis. Ruang kosong di bawah story jadwal disediakan untuk stiker link YouTube.</p>
     <label>Pelayan Firman<input name="pelayanPagi" maxlength="80"></label>
     <label>Pelayan Sore, Jika Berbeda<input name="pelayanSore" maxlength="80"></label>
   </fieldset>
   <fieldset><legend>Foto</legend>
     <label>Foto Bawaan<select name="foto"></select></label>
     <label>Atau Pilih Foto Sendiri<input type="file" id="berkas" accept="image/jpeg,image/png,image/webp"></label>
-    <p class="ket" id="ket-foto">Foto sendiri perlu dipilih ulang kalau halaman ditutup.</p>
+    <p class="ket" id="ket-foto">Foto sendiri perlu dipilih ulang kalau halaman ditutup. Jangan memakai wajah anak tanpa izin orang tuanya.</p>
     <label>Perbesar<input type="range" name="zoom" min="1" max="3" step=".05"></label>
     <label>Geser Kiri Kanan<input type="range" name="geserX" min="0" max="100"></label>
     <label>Geser Atas Bawah<input type="range" name="geserY" min="0" max="100"></label>
@@ -80,7 +80,7 @@ figcaption b{font-weight:600}
   <fieldset><legend>Story Agenda</legend>
     <label>Judul<input name="agendaJudul" maxlength="50"></label>
     <label>Daftar, Paling Banyak 4 Baris<textarea name="agenda" rows="6"></textarea></label>
-    <p class="ket">Satu baris satu acara: tanggal | nama acara | jam dan keterangan</p>
+    <p class="ket">Satu baris satu acara: tanggal | nama acara | jam dan keterangan. Tanda titik koma memulai baris baru.</p>
   </fieldset>
   <fieldset><legend>Story Dukacita</legend>
     <p class="ket">Kosongkan kalau tidak ada. Pastikan keluarga sudah setuju sebelum diunggah.</p>
@@ -110,6 +110,7 @@ figcaption b{font-weight:600}
   const perlu = {pengumuman: 'umumJudul', agenda: 'agenda', duka: 'dukaNama'};
   let d = {...ISIAN}, foto, fotoSendiri = null;
   try { const s = JSON.parse(localStorage.getItem(KUNCI)); if (s && s.tgl >= ISIAN.tgl) d = {...d, ...s}; } catch (e) {}
+  if (!ASET.foto[d.foto]) for (const k of ['foto','zoom','geserX','geserY']) d[k] = ISIAN[k];
   const pilihan = (s, isi) => isi.forEach(t => s.add(new Option(t, t)));
   pilihan(F.masa, DESAIN.masa); pilihan(F.foto, Object.keys(ASET.foto));
   const keForm = () => { for (const e of F.elements) if (e.name) e.value = d[e.name] ?? ''; };
