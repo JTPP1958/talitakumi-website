@@ -19,8 +19,6 @@
 .ucap,.lagu{display:grid;gap:.15rem 1.25rem;margin-top:1rem}
 .lagu{background:var(--peach);padding:1rem 1.25rem;border-radius:3px;margin-top:1.25rem}
 .warta .lagu h3{margin:0;font-size:var(--m);font-weight:800;line-height:1.35}
-.warta .lagu .cari{margin-top:.25rem}
-.cari a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .sikap{font-size:var(--s);color:var(--bata);font-weight:600;margin-top:1rem}
 @media(min-width:600px){.ucap,.lagu{grid-template-columns:7rem 1fr}}
 .nama{list-style:none;padding:0;margin-top:.5rem}
