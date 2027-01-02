@@ -257,7 +257,12 @@ header{view-transition-name:atas}
 /* HP berlayar pendek: ayat disembunyikan supaya bilah tetap terlihat tanpa menggulir */
 @media(max-width:599px) and (max-height:660px){
   .utama{min-height:calc(86vh - 8.5rem);min-height:calc(86svh - 8.5rem)}
-  .utama .wadah{padding-top:2rem;padding-bottom:1.5rem}.utama .ayat-utama{display:none}
+  .utama .wadah{padding-top:1.25rem;padding-bottom:1.25rem}.utama .ayat-utama{display:none}
   .langsung a{padding-top:.75rem;padding-bottom:.75rem}
 }
 @media(max-width:340px){.langsung a::after{display:none}.langsung a{padding-right:0}}
+
+/* Penanda waktu, kecil di atas judul */
+.utama .waktu{font-size:var(--s);line-height:1.4;margin:0 0 .75rem;color:#FBE3D3;font-variant-numeric:tabular-nums}
+.utama .waktu+script+h1+p{margin-top:1.25rem}
+@media(max-width:599px) and (max-height:660px){.utama .waktu{margin-bottom:.5rem}}
