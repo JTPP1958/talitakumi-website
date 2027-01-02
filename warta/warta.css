@@ -1,6 +1,7 @@
 /* Halaman warta: dipakai bersama gaya.css */
 .warta h2{border-top:1px solid var(--tinta);padding-top:1.5rem;margin:3rem 0 1rem}
 .warta h3{margin-top:1.5rem}
+.warta h2[id]{scroll-margin-top:5rem}
 .warta .baris{grid-template-columns:7rem 1fr}
 .warta .baris .kecil{display:block}
 .warta .baris .jarak{margin-top:.75rem}
@@ -15,6 +16,19 @@
 .petugas dd{margin:-.6rem 0 0}
 @media(min-width:600px){.petugas{grid-template-columns:12rem 1fr;gap:.6rem 1.25rem}.petugas dd{margin:0}.petugas dd+dt{margin:0}}
 .warta summary h3{margin:0}
+/* Warta Terdahulu: satu tautan unduh per tanggal */
+.arsip details:first-of-type{margin-top:1rem}
+.arsip summary{min-height:56px}
+.arsip summary .kecil{margin-left:auto;font-weight:400}
+.arsip .baris{padding:.5rem 0}
+.arsip .kiri{line-height:44px}
+.unduhan{list-style:none;margin:0;padding:0}
+.unduhan li{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.unduhan a{flex:1;padding:.6rem 0;line-height:1.4}
+.unduhan a span{color:var(--redup);font-size:var(--s)}
+.unduhan a span::before{content:"· "}
+.unduhan small{font-size:var(--s);color:var(--redup);white-space:nowrap}
+@media(max-width:479px){.arsip .baris{display:block}.arsip .kiri{display:block;line-height:1.5;padding-top:.5rem;font-weight:600}}
 /* Liturgi: siapa berbicara di kiri, ucapannya di kanan; nyanyian diberi warna */
 .ucap,.lagu{display:grid;gap:.15rem 1.25rem;margin-top:1rem}
 .lagu{background:var(--peach);padding:1rem 1.25rem;border-radius:3px;margin-top:1.25rem}
