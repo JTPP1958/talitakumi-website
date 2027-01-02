@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://gmittalitakumi.org/">
 <meta property="og:site_name" content="GMIT Jemaat Talitakumi Pasir Panjang">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="gaya.css?v=16">
+<link rel="stylesheet" href="gaya.css?v=18">
 </head>
 <body>
 <div class="draf"><div class="wadah">Situs ini masih disiapkan. Sebagian isi menyusul.</div></div>
@@ -34,6 +34,18 @@
   <div class="utama">
     <img src="foto/utama.webp" srcset="foto/utama-hp.webp 1100w, foto/utama.webp 1920w" sizes="(max-width:700px) 150vw, 100vw" width="1920" height="1280" alt="Jemaat berdiri memenuhi gedung gereja Talitakumi saat kebaktian" fetchpriority="high">
     <div class="wadah">
+      <p class="waktu"><a href="kalender/"><time id="waktu-kini">&nbsp;</time> <span>Kalender Gerejawi</span></a></p>
+      <script>
+      // Penanda waktu WITA, apa pun zona waktu HP pembaca. Jamnya mengikuti jam HP.
+      (function(){var t=document.getElementById('waktu-kini');
+        function isi(){var w=new Date(Date.now()+8*3600000), d=function(n){return String(n).padStart(2,'0')};
+          t.textContent=w.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+' · '+d(w.getUTCHours())+'.'+d(w.getUTCMinutes())+' WITA';
+          t.dateTime=w.toISOString().slice(0,16)+'+08:00';
+        }
+        isi(); setInterval(isi,1000);
+        document.addEventListener('visibilitychange',isi);
+      })();
+      </script>
       <h1><span>Talita Kum</span> <span>Bangunlah!</span></h1>
       <p>Yesus memegang tangan seorang anak, lalu anak itu bangun dan berjalan. <span>Di Pasir Panjang, kami masih berjalan.</span></p>
       <p class="kecil ayat-utama">“Hai anak, Aku berkata kepadamu, bangunlah!”<span>Markus 5:41</span></p>

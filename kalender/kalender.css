@@ -1,0 +1,31 @@
+/* Kalender gerejawi: dipakai bersama gaya.css */
+.kalender h1+p{margin-top:1rem}
+.kalender section{border-top:1px solid var(--tinta);padding:1.5rem 0 2rem;scroll-margin-top:5rem}
+.kini+section{margin-top:2.5rem}
+.masa{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1.25rem}
+.kalender img[src*="lambang"]{width:100%;height:auto;border-radius:3px;outline:1px solid var(--garis);outline-offset:-1px}
+.isi{grid-column:1/-1}
+.kalender h2{margin:0;font-size:var(--l)}
+.kalender h2+.kecil{color:var(--redup);margin:.25rem 0 .75rem}
+.kalender .lain h2{margin-bottom:.75rem}
+.kalender .lain h3{margin-top:1.5rem}
+.kalender .lain p{margin-top:.75rem}
+.kalender details{margin:0}
+.kalender details p+p{margin-top:.75rem}
+.kalender details[open]{padding-bottom:1rem}
+.tanggal{list-style:none;padding:0;margin-top:.5rem}
+.tanggal li{display:grid;grid-template-columns:6.75rem minmax(0,1fr);gap:.25rem 1rem;padding:.45rem 0;border-top:1px solid var(--garis)}
+.tanggal time{color:var(--redup);font-variant-numeric:tabular-nums}
+.tanggal time span{display:none}
+.tanggal small{display:block;font-size:var(--s);color:var(--bata)}
+.tanggal .hari-ini{font-weight:600}
+.cek{color:var(--bata)}
+.kini{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1.25rem;align-items:center;background:var(--peach);border-radius:3px;padding:1.25rem;margin-top:2rem}
+.kini[hidden]{display:none}
+.kini .besar-kini{font-size:var(--l);font-weight:800;line-height:1.2;margin:.15rem 0 .35rem}
+@media(min-width:600px){
+  .masa,.kini{grid-template-columns:7rem minmax(0,1fr);gap:1.75rem}
+  .isi{grid-column:2;margin-top:-1rem}
+  .tanggal li{grid-template-columns:12rem minmax(0,1fr)}
+  .tanggal time span{display:inline}
+}
