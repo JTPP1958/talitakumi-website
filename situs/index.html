@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://gmittalitakumi.org/">
 <meta property="og:site_name" content="GMIT Jemaat Talitakumi Pasir Panjang">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="gaya.css?v=29">
+<link rel="stylesheet" href="gaya.css?v=31">
 </head>
 <body>
 <header><div class="wadah">
@@ -56,13 +56,14 @@
     <a href="warta/2027-01-03/"><strong>Warta</strong><span>Minggu, 3 Januari</span></a>
   </div></div>
   <div class="pita"><div class="wadah">
+    <a class="kain" id="kain-minggu" href="kalender/#natal" hidden><img src="kalender/lambang/natal.svg?v=3" alt="Kain mimbar Masa Natal: palungan dan pelangi. Buka Kalender Gerejawi" width="96" height="112"></a>
     <strong id="minggu-ini">Setiap Hari Minggu</strong>
     <span id="jam-ini">Kebaktian pagi 07.00 WITA</span>
     <!-- Setiap pekan, ganti data-tgl dan isinya sesuai warta, termasuk nama minggu dan lambang stola masanya (lihat kalender/). Hanya tampil kalau tanggalnya cocok dengan Minggu di atas -->
     <div id="detail-minggu" data-tgl="2027-01-03" hidden>
-      <a class="masa-ini" href="kalender/#natal"><img src="kalender/lambang/natal.svg?v=3" alt="Lambang stola Masa Natal: palungan dan pelangi" width="40" height="47"><span>Minggu ke-&#8288;2 Sesudah Natal</span></a>
+      <p class="nama-minggu">Minggu ke-&#8288;2 Sesudah Natal</p>
       <p class="tema">Hidup Manusia dalam Tangan Tuhan</p>
-      <p>Amsal 16:1-9 · <span>Pdt. Ellen Th. Bailaen-Manafe</span></p>
+      <p>Amsal 16:1-9<i class="titik"> · </i><span>Pdt. Ellen Th. Bailaen-Manafe</span></p>
     </div>
     <span id="jam-detail" hidden>07.00 WITA</span>
     <a class="tombol" href="https://www.youtube.com/@MultimediaTalitakumi/streams" target="_blank" rel="noopener"><svg viewBox="0 0 24 17" width="24" height="17" aria-hidden="true"><rect width="24" height="17" rx="4.5" fill="currentColor"/><path d="M9.5 4.5v8l7-4z" fill="#9C3F29"/></svg>Tonton Live di YouTube</a>
@@ -371,7 +372,7 @@ if('IntersectionObserver' in window){
   var raya={'2027-03-28':'Paskah','2027-05-16':'Pentakosta'}[w.toISOString().slice(0,10)];
   if(raya) document.getElementById('jam-ini').textContent='Hari Raya '+raya+'. Jam kebaktian diumumkan tersendiri.';
   var d=document.getElementById('detail-minggu');
-  if(d.dataset.tgl===w.toISOString().slice(0,10)){ d.hidden=false; document.getElementById('jam-detail').hidden=false; document.getElementById('jam-ini').hidden=true; }
+  if(d.dataset.tgl===w.toISOString().slice(0,10)){ d.hidden=false; var k=document.getElementById('kain-minggu'); k.hidden=false; k.closest('.pita').classList.add('berkain'); document.getElementById('jam-detail').hidden=false; document.getElementById('jam-ini').hidden=true; }
 })();
 </script>
 <script src="sulur.js?v=4"></script>
