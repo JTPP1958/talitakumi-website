@@ -19,9 +19,11 @@ Pengurus project bukan programmer. Jelaskan dalam bahasa Indonesia yang awam: da
 5. Tayangkan hanya kalau diminta dengan jelas ("tayangkan"):
 
 ```bash
-git fetch origin
-git push origin "$(git commit-tree HEAD:situs -p origin/gh-pages -m 'Tayangkan pembaruan')":gh-pages
+bash alat/tayangkan.sh      # periksa dulu
+bash alat/tayangkan.sh ya   # tayangkan
 ```
+
+Ruang Kerja (`situs/multimedia/kerja/`) tidak boleh tayang di gmittalitakumi.org. Tempatnya di kerja-talitakumi.pages.dev, di balik login. Skrip di atas otomatis mengecualikannya; jangan kirim folder `situs/` langsung ke `gh-pages`.
 
 Jangan force push, menghapus riwayat, atau `git reset --hard` tanpa izin. Pastikan `situs/CNAME` tetap ada.
 
