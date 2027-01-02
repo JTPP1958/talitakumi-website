@@ -7,7 +7,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 **Sedang dikerjakan: Warta**
 - Halaman warta pertama, daftar warta (`situs/warta/`), PDF, dan bagian Warta di beranda sudah jadi di Mac. Sudah diunggah dan tayang di gmittalitakumi.org sejak 2 Januari 2027, sekitar 15.55 WITA.
 - Pola tiap pekan: `situs/warta/TAHUN-BULAN-TANGGAL/`, lalu tambahkan satu baris paling atas di `situs/warta/index.html` dan ganti Warta Terbaru di beranda.
-- **Data untuk Pembuat Desain:** setiap pekan buat juga `situs/warta/TAHUN-BULAN-TANGGAL/data.json`, contohnya di `2027-01-03`. Dipakai tombol "Ambil dari Warta" di Ruang Kerja, yang membacanya dari gmittalitakumi.org, jadi baru berfungsi setelah ditayangkan. Data 3 Januari sudah tayang, tombolnya menunggu Ruang Kerja diunggah ke Cloudflare. `tgl` harus sama dengan nama folder. `pelayanSore` dikosongkan kalau sama dengan pagi. Isinya hanya yang sudah ada di warta publik, dan dicocokkan dengan warta oleh satu orang. Tombolnya langsung menimpa isian tanpa bertanya (keputusan Ryan, 2 Januari 2027): operator memeriksa hasilnya, lalu Unduh Semua.
+- **Data untuk Pembuat Desain:** setiap pekan buat juga `situs/warta/TAHUN-BULAN-TANGGAL/data.json`, contohnya di `2027-01-03`. Dipakai tombol "Ambil dari Warta" di Ruang Kerja, yang membacanya dari gmittalitakumi.org, jadi baru berfungsi setelah ditayangkan. Data 3 Januari sudah tayang. `tgl` harus sama dengan nama folder. `pelayanSore` dikosongkan kalau sama dengan pagi. Isinya hanya yang sudah ada di warta publik, dan dicocokkan dengan warta oleh satu orang. Tombolnya langsung menimpa isian tanpa bertanya (keputusan Ryan, 2 Januari 2027): operator memeriksa hasilnya, lalu Unduh Semua.
 - Mesin pencari: halaman warta memakai `noindex` dan PDF ditutup di `robots.txt`. Keduanya tetap dipasang walaupun situs nanti dibuka untuk Google.
 - Keputusan Ryan: versi web disaring, dokumen asli tetap lengkap dan tidak diunggah. Tidak dimuat di web: nama orang sakit, nama ulang tahun, nomor HP, alamat pastori, lirik lengkap, dan artikel salinan Wikipedia. Nama petugas tetap dimuat. Daftar periksa disimpan di `hasil/warta/`, tidak ikut ke GitHub.
 
@@ -25,7 +25,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Nama minggu mengikuti Sinode ("Minggu ke-2 Paskah", "Minggu Biasa"). Ruang Kerja masih memakai "sesudah Paskah" dan "sesudah Pentakosta"; samakan setelah pendeta memutuskan.
 - Isinya khusus 2027. Untuk 2028 tanggalnya harus dibuat ulang.
 
-**Pembuat Desain: Dua Siaran dan Deskripsi YouTube** (sudah di kode, belum diunggah ke Cloudflare)
+**Pembuat Desain: Dua Siaran dan Deskripsi YouTube** (terpasang di Cloudflare sejak 2 Januari 2027, bersama tombol Ambil dari Warta)
 - Kalau Pelayan Sore diisi dan berbeda dari pagi, keluar dua thumbnail, dua judul, dan dua deskripsi. Siaran pagi memakai Jam Live, sore memakai Jam Sore. Story jadwal ikut menyebut dua jam siaran.
 - Deskripsi siap salin mengikuti susunan siaran jemaat sebelumnya. Susunannya ada di `youtube` dalam `desain/gambar.js`.
 - Tema dan bacaan masih satu untuk pagi dan sore. Arsip baru punya satu kolom link YouTube.
