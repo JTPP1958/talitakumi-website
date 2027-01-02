@@ -12,8 +12,9 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 
 **Liturgi**
 - Terpisah dari Warta: bagian `#liturgi` di beranda, daftar di `situs/liturgi/index.html`, halaman per tanggal di `situs/liturgi/TAHUN-BULAN-TANGGAL/`. Urutan nyanyian hanya di Liturgi, warta cukup menautkan. Ditayangkan 2 Januari 2027.
-- Lagu hanya nomor, judul, dan bait. Lirik tidak dimuat.
-- Cetak PDF warta atau liturgi: `bash alat/cetak-pdf.sh FOLDER NAMA.pdf` (Mac). Ulangi setiap kali halamannya diubah.
+- Lirik lagu dimuat lengkap dari file sekretariat (keputusan Ryan, 2 Januari 2027). Izin penerbit lagu belum dipastikan.
+- PDF liturgi adalah file sekretariat yang disimpan dari Word. Halamannya diurutkan dari susunan cetak lipat, isinya tidak diubah selain salah ketik di sampul.
+- Cetak PDF warta: `bash alat/cetak-pdf.sh FOLDER NAMA.pdf` (Mac). Ulangi setiap kali halamannya diubah.
 
 **Berita Dukacita**
 - Bagian sendiri di beranda (`#dukacita` di `situs/index.html`), di atas Kebaktian. Satu `div.rubrik` per berita, terbaru paling atas. `data-sampai` adalah hari terakhir tampil, tiga hari sesudah penguburan. Kalau tidak ada berita, bagiannya hilang sendiri.
