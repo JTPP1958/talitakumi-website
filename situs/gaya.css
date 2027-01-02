@@ -84,6 +84,8 @@ figcaption{font-size:var(--s);color:var(--redup);margin-top:.5rem}
 .pita strong{font-size:var(--s);font-weight:600;color:var(--redup)}
 #detail-minggu .tema{font-size:var(--m);font-weight:800;line-height:1.25;letter-spacing:-.01em;text-wrap:balance;margin:.1rem 0}
 #detail-minggu p span{display:inline-block}
+.masa-ini{display:flex;align-items:center;gap:.6rem;margin:.35rem 0;color:inherit;font-weight:600;text-decoration:none}
+.masa-ini img{flex:none;border-radius:10px}
 .pita .tombol{display:flex;width:max-content;min-height:44px;margin-top:.6rem;border-radius:999px;gap:.6rem}
 @media(min-width:800px){.pita .wadah{position:relative}.pita .tombol{position:absolute;right:2.5rem;top:50%;transform:translateY(-50%);margin:0}}
 .album{display:grid;gap:.5rem;grid-template-columns:repeat(2,1fr);align-content:start}
