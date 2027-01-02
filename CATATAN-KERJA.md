@@ -5,7 +5,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 ## Posisi Terakhir: 2 Januari 2027, Mac
 
 **Sedang dikerjakan: Warta**
-- Halaman warta pertama, daftar warta (`situs/warta/`), PDF, dan bagian Warta di beranda sudah jadi di Mac. Belum diunggah atau ditayangkan.
+- Halaman warta pertama, daftar warta (`situs/warta/`), PDF, dan bagian Warta di beranda sudah jadi di Mac. Sudah diunggah dan tayang di gmittalitakumi.org sejak 2 Januari 2027, sekitar 15.55 WITA.
 - Pola tiap pekan: `situs/warta/TAHUN-BULAN-TANGGAL/`, lalu tambahkan satu baris paling atas di `situs/warta/index.html` dan ganti Warta Terbaru di beranda.
 - Mesin pencari: halaman warta memakai `noindex` dan PDF ditutup di `robots.txt`. Keduanya tetap dipasang walaupun situs nanti dibuka untuk Google.
 - Keputusan Ryan: versi web disaring, dokumen asli tetap lengkap dan tidak diunggah. Tidak dimuat di web: nama orang sakit, nama ulang tahun, nomor HP, alamat pastori, lirik lengkap, dan artikel salinan Wikipedia. Nama petugas tetap dimuat. Daftar periksa disimpan di `hasil/warta/`, tidak ikut ke GitHub.
