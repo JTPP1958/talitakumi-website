@@ -4,7 +4,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 
 ## Posisi Terakhir: 2 Januari 2027, Mac
 
-**Kepala halaman dan teks pembuka** (dirapikan 2 Januari 2027, Mac): nama jemaat selalu tiga baris, teks pembuka beranda lebih ringkas di HP. Sudah di-commit, belum diunggah dan belum tayang.
+**Kepala halaman dan teks pembuka** (dirapikan 2 Januari 2027, Mac): nama jemaat selalu tiga baris, teks pembuka beranda lebih ringkas di HP. Daftar "Ikut Membantu Pelayanan" dihapus dari artikel sejarah. Keduanya sudah tayang 2 Januari 2027.
 
 **Sedang dikerjakan: Warta**
 - Halaman warta pertama, daftar warta (`situs/warta/`), PDF, dan bagian Warta di beranda sudah jadi di Mac. Sudah diunggah dan tayang di gmittalitakumi.org sejak 2 Januari 2027, sekitar 15.55 WITA.
