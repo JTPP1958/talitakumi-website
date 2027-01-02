@@ -175,7 +175,7 @@ section.menyusul .rubrik{padding:1.5rem 0}
 .sulur .batang{stroke-dasharray:1;stroke-dashoffset:1}
 .sulur .daun{fill:var(--daun);transform:scale(0);transition:transform .9s cubic-bezier(.2,.8,.3,1)}
 .sulur .daun.mekar{transform:none}
-.sulur .ikal{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease-out}
+.sulur .ikal{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease-out;stroke-width:1.15}
 .sulur .ikal.mekar{stroke-dashoffset:0}
 /* Pindah halaman: isi berganti lembut, bagian atas tetap di tempat */
 @view-transition{navigation:auto}
@@ -189,3 +189,4 @@ header{view-transition-name:atas}
   .tombol{transition:background .25s}.tombol:hover{background:#84331F}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.sulur path{transition:none!important}}
 @media print{.sulur{display:none}}
+.ukur-sulur .muncul{transform:none!important;transition:none!important}
