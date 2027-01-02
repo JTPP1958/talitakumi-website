@@ -30,6 +30,13 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Deskripsi siap salin mengikuti susunan siaran jemaat sebelumnya. Susunannya ada di `youtube` dalam `desain/gambar.js`.
 - Tema dan bacaan masih satu untuk pagi dan sore. Arsip baru punya satu kolom link YouTube.
 
+**Story Perkenalan Website** (dibuat 2 Januari 2027, belum diunggah ke Instagram)
+- Tiga gambar 1080 × 1920 di `hasil/story-website/` (tidak ikut ke GitHub). Buat ulang di Mac: `python3 alat/story-website/buat.py`.
+- Satu cerita: rumah pertama 6 × 4 meter tahun 1954, rumah yang muat di genggaman, pintunya terbuka. Faktanya dari artikel sejarah jemaat.
+- Layar HP di story 2 adalah beranda sebenarnya, lengkap dengan tanggal dan jam. Buat ulang pada hari story diunggah.
+- Story 3 menyisakan ruang di bawah alamat untuk stiker tautan.
+- Belum dipastikan: boleh tidaknya website diumumkan sebelum Sidang Majelis Februari 2027.
+
 **Berita Dukacita**
 - Bagian sendiri di beranda (`#dukacita` di `situs/index.html`), di atas Kebaktian. Satu `div.rubrik` per berita, terbaru paling atas. `data-sampai` adalah hari terakhir tampil, tiga hari sesudah penguburan. Kalau tidak ada berita, bagiannya hilang sendiri.
 - Kalau jadwal berubah: ganti di beranda beserta jam "Diperbarui", dan di halaman warta pekan itu kalau juga dimuat, lalu cetak ulang PDF.
