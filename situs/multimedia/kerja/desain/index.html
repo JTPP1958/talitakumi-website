@@ -248,10 +248,8 @@ figcaption b{font-weight:600}
       if (!masuk.length) return ketWarta(`Data warta ${hari} tidak bisa dipakai. Isi manual dan laporkan ke pengurus website.`);
       const beda = masuk.filter(([k, v]) => String(d[k] ?? '').trim() !== v);
       if (!beda.length) return ketWarta('Isian sudah sama dengan warta.');
-      const timpa = beda.filter(([k]) => String(d[k] ?? '').trim() && !(['jamLive', 'jamPagi', 'jamSore', 'agendaJudul'].includes(k) && d[k] === ISIAN[k]));
-      if (timpa.length && !confirm(`Isian ini berbeda dari warta dan akan diganti:\n\n${timpa.map(([k]) => DARI_WARTA[k]).join('\n')}\n\nLanjutkan?`)) return ketWarta('Dibatalkan. Isian tidak berubah.');
       Object.assign(d, Object.fromEntries(beda)); kotor = true; keForm(); simpan(); gambar();
-      ketWarta(`Terisi dari warta ${hari}. Periksa sekali lagi sebelum mengunduh.`);
+      ketWarta(`Terisi dari warta ${hari}: ${beda.map(([k]) => DARI_WARTA[k]).join(', ')}. Periksa dulu, lalu tekan Unduh Semua.`);
     } catch (e) { if (d.tgl === tgl) ketWarta('Website gereja tidak bisa dihubungi. Periksa internet, lalu coba lagi atau isi manual.'); }
     finally { $('ambil').disabled = false; if (d.tgl !== tgl) ketWarta(''); }
   };
