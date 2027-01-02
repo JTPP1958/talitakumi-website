@@ -20,7 +20,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 **Kalender Gerejawi** (sudah tayang)
 - Penanda waktu WITA di foto utama homepage membuka `situs/kalender/`: 11 masa gerejawi 2027 dengan tanggal, makna, warna, dan lambang. Kotak "Hari ini" berganti sendiri.
 - Lambang ada di `situs/kalender/lambang/` (SVG, digambar sendiri mengikuti keterangan Sinode).
-- Sumber: bahan Sinode GMIT 2025 dan 2026. Kalender resmi GMIT, PGI, KWI 2027 belum ditemukan. Epifani sudah sesuai dokumen warna liturgi Sinode 2018. **Perlu diperiksa pendeta:** Kristus Raja dan Adven (warna dan lambang masih dari peta tim multimedia).
+- Sumber: bahan Sinode GMIT 2025 dan 2026. Kalender resmi GMIT, PGI, KWI 2027 belum ditemukan. Warna dan lambang semua masa kini punya sumber dokumen Sinode (tautannya di tiap masa). Kristus Raja hijau, sama seperti Minggu Biasa, menurut Daftar Bacaan 2022.
 - Nama minggu mengikuti Sinode ("Minggu ke-2 Paskah", "Minggu Biasa"). Ruang Kerja masih memakai "sesudah Paskah" dan "sesudah Pentakosta"; samakan setelah pendeta memutuskan.
 - Isinya khusus 2027. Untuk 2028 tanggalnya harus dibuat ulang.
 
