@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://gmittalitakumi.org/">
 <meta property="og:site_name" content="GMIT Jemaat Talitakumi Pasir Panjang">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="gaya.css?v=7">
+<link rel="stylesheet" href="gaya.css?v=8">
 </head>
 <body>
 <div class="draf"><div class="wadah">Situs ini masih disiapkan. Sebagian isi menyusul.</div></div>
@@ -226,20 +226,62 @@ if('IntersectionObserver' in window){
   var lihat=new IntersectionObserver(function(d){d.forEach(function(x){if(x.isIntersecting){x.target.classList.add('tampil');lihat.unobserve(x.target)}})});
   document.querySelectorAll('.rubrik').forEach(function(el){el.classList.add('muncul');lihat.observe(el)});
 }
-// Kilas sejarah: pencet tahun untuk mengganti gambar. Berputar sendiri satu kali saat pertama terlihat, lalu diam.
+// Kilas sejarah: geser gambarnya atau pencet tahunnya. Berputar sendiri selama terlihat;
+// berhenti saat disentuh, lalu berganti lagi kalau sekitar 9 detik tidak disentuh.
 (function(){
-  var k=document.getElementById('kilas'), li=[].slice.call(k.querySelectorAll('li')), jeda=0;
-  function pilih(n){li.forEach(function(x,i){x.classList.toggle('pilih',i===n);x.firstElementChild.setAttribute('aria-pressed',i===n)})}
-  function henti(){clearTimeout(jeda);jeda=-1}
-  k.classList.add('hidup'); pilih(0);
-  li.forEach(function(x,i){x.firstElementChild.addEventListener('click',function(){henti();pilih(i)})});
-  k.addEventListener('focusin',henti); k.addEventListener('pointerdown',henti);
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var o=new IntersectionObserver(function(d){
-    if(!d[0].isIntersecting) return; o.disconnect(); if(jeda===-1) return;
-    jeda=setTimeout(function(){pilih(1);jeda=setTimeout(function(){pilih(2)},2600)},2600);
-  },{threshold:.6});
-  o.observe(k.querySelector('ol'));
+  var k=document.getElementById('kilas'), ol=k.querySelector('ol'), li=[].slice.call(k.querySelectorAll('li')), J=li.length;
+  var kini=0, waktu=0, tampak=false, LAMA=5000, otomatis='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function letak(geser){ // geser: -1 sampai 1, seberapa jauh jari menarik gambar
+    li.forEach(function(x,i){
+      var d=((i-kini+J+1)%J)-1+geser, lama=parseFloat(x.style.getPropertyValue('--d'));
+      x.classList.toggle('pindah',Math.abs(d-lama)>1.01); // yang memutar ke ujung lain tidak boleh melintas
+      x.style.setProperty('--d',d.toFixed(4));
+    });
+  }
+  function pilih(n){kini=(n+J)%J;li.forEach(function(x,i){x.classList.toggle('pilih',i===kini);x.firstElementChild.setAttribute('aria-pressed',i===kini)});letak(0)}
+  function henti(){clearTimeout(waktu);waktu=0;k.classList.remove('putar')}
+  function putar(){
+    henti(); if(!otomatis||!tampak||document.hidden||tarik||k.matches(':hover')&&matchMedia('(hover:hover)').matches||k.querySelector(':focus-visible')) return;
+    void k.offsetWidth; k.classList.add('putar'); waktu=setTimeout(function(){pilih(kini+1);putar()},LAMA);
+  }
+  function nanti(){henti();waktu=setTimeout(putar,4000)}
+  var tarik=null, barusan=false;
+  k.classList.add('hidup'); k.style.setProperty('--lama',LAMA+'ms'); pilih(0);
+  li.forEach(function(x,i){
+    x.querySelector('img').draggable=false;
+    x.firstElementChild.addEventListener('click',function(){if(!barusan){pilih(i);nanti()}});
+  });
+  ol.addEventListener('keydown',function(e){
+    var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!n) return;
+    e.preventDefault(); pilih(kini+n); li[kini].firstElementChild.focus(); henti();
+  });
+  ol.addEventListener('pointerdown',function(e){
+    barusan=false; if(!e.isPrimary||e.button||e.pointerType==='mouse'&&e.target.nodeName!=='IMG') return;
+    henti(); tarik={x:e.clientX,y:e.clientY,id:e.pointerId,l:li[kini].querySelector('img').offsetWidth,t:e.timeStamp,d:0,jalan:false};
+  });
+  ol.addEventListener('pointermove',function(e){
+    if(!tarik||e.pointerId!==tarik.id) return;
+    var dx=e.clientX-tarik.x, dy=e.clientY-tarik.y;
+    if(!tarik.jalan){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)) return; tarik.jalan=true; ol.classList.add('seret'); try{ol.setPointerCapture(e.pointerId)}catch(x){}}
+    tarik.d=Math.max(-1,Math.min(1,dx/tarik.l)); letak(tarik.d);
+  });
+  function lepas(e){
+    if(!tarik||e.pointerId!==tarik.id) return;
+    var t=tarik, cepat=Math.abs(t.d*t.l)>24&&e.timeStamp-t.t<280; tarik=null; ol.classList.remove('seret');
+    if(t.jalan){
+      barusan=true; setTimeout(function(){barusan=false},60); void ol.offsetWidth;
+      if(e.type==='pointerup'&&(Math.abs(t.d)>.2||cepat)) pilih(kini+(t.d<0?1:-1)); else letak(0);
+    }
+    nanti();
+  }
+  ol.addEventListener('pointerup',lepas); ol.addEventListener('pointercancel',lepas);
+  if(!otomatis) return;
+  k.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)henti()}); k.addEventListener('mouseleave',function(){if(!tarik)putar()});
+  k.addEventListener('focusin',function(){if(k.querySelector(':focus-visible'))henti()}); k.addEventListener('focusout',function(){if(!tarik)nanti()});
+  document.addEventListener('visibilitychange',putar);
+  new IntersectionObserver(function(d){
+    tampak=d[d.length-1].isIntersecting; if(tampak) li.forEach(function(x){x.querySelector('img').loading='eager'}); putar();
+  },{threshold:.5}).observe(ol);
 })();
 // Tanggal Minggu berikutnya menurut WITA (UTC+8). Setelah Minggu pukul 12.00, pindah ke minggu depan.
 (function(){
