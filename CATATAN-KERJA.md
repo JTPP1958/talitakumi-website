@@ -11,7 +11,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Mesin pencari: halaman warta memakai `noindex` dan PDF ditutup di `robots.txt`. Keduanya tetap dipasang walaupun situs nanti dibuka untuk Google.
 - Keputusan Ryan: versi web disaring, dokumen asli tetap lengkap dan tidak diunggah. Tidak dimuat di web: nama orang sakit, nama ulang tahun, nomor HP, alamat pastori, lirik lengkap, dan artikel salinan Wikipedia. Nama petugas tetap dimuat. Daftar periksa disimpan di `hasil/warta/`, tidak ikut ke GitHub.
 
-**Tulisan "Situs ini masih disiapkan"** dihapus dari semua halaman (keputusan Ryan, 2 Januari 2027). Belum ditayangkan. `noindex` tetap terpasang.
+**Tulisan "Situs ini masih disiapkan"** dihapus dari semua halaman (keputusan Ryan). Sudah tayang 2 Januari 2027, sekitar 18.46 WITA. `noindex` tetap terpasang.
 
 **Liturgi**
 - Terpisah dari Warta: bagian `#liturgi` di beranda, daftar di `situs/liturgi/index.html`, halaman per tanggal di `situs/liturgi/TAHUN-BULAN-TANGGAL/`. Urutan nyanyian hanya di Liturgi, warta cukup menautkan. Ditayangkan 2 Januari 2027.
