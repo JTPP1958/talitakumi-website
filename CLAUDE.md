@@ -12,7 +12,7 @@ Pengurus project bukan programmer. Jelaskan dalam bahasa Indonesia yang awam: da
 - Statusnya draft untuk Sidang Majelis Februari 2027. `noindex` tetap dipasang sampai disetujui.
 
 ## Urutan kerja
-1. Sebelum mulai: `git pull`.
+1. Sebelum mulai: `git pull`, lalu baca `CATATAN-KERJA.md`. Perbarui berkas itu di akhir sesi, supaya Mac dan PC bisa saling melanjutkan.
 2. Ubah, lalu cek di browser, termasuk lebar HP.
 3. Commit dengan pesan yang mudah dimengerti. Pakai email noreply GitHub, bukan email pribadi.
 4. Unggah hanya kalau diminta: `git push`.

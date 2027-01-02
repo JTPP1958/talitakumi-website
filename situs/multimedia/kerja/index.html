@@ -30,6 +30,12 @@ button{font:600 1rem PJS,system-ui,sans-serif;color:inherit;cursor:pointer}
 header .wadah{display:flex;align-items:center;gap:.75rem;padding-block:.8rem}
 header strong{display:block;font-weight:800;line-height:1.2}
 header span{font-size:var(--s);color:var(--redup)}
+header nav{display:flex;gap:.25rem 1.5rem;margin-left:auto}
+header nav a{display:flex;align-items:center;min-height:44px;color:var(--bata);font-weight:600}
+@media(max-width:700px){header .wadah{flex-wrap:wrap}header nav{width:100%;margin:0}}
+.alat{display:grid;gap:.6rem;padding:1rem 0;border-top:1px solid var(--garis)}
+.alat a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--bata);border-radius:3px;color:var(--bata);font-weight:600;text-decoration:none;text-align:center}
+.alat a:first-child{background:var(--bata);color:#fff}
 #minggu{transition:background .25s,color .25s;border-block:2px solid var(--tinta)}
 #minggu .wadah{display:grid;gap:2rem;padding-block:clamp(1.5rem,4vw,3rem)}
 #minggu h1{font-size:var(--xl);line-height:1.08;letter-spacing:-.03em}
@@ -51,6 +57,7 @@ header span{font-size:var(--s);color:var(--redup)}
 <header><div class="wadah">
   <img src="logo.png" alt="Lambang GMIT dengan nama Jemaat Talitakumi Pasir Panjang" width="36" height="48">
   <div><strong>Ruang Kerja Multimedia</strong><span>Jemaat Talitakumi Pasir Panjang</span></div>
+  <nav aria-label="Alat"><a href="desain/index.html">Pembuat Desain</a><a href="arsip/index.html">Arsip Kebaktian</a></nav>
 </div></header>
 
 <main>
@@ -63,7 +70,7 @@ header span{font-size:var(--s);color:var(--redup)}
     <p id="catatan"></p>
     <div class="geser"><button id="mundur">Sebelumnya</button><button id="kini">Minggu Ini</button><button id="maju">Berikutnya</button></div>
   </div>
-  <div class="kerja"><h2>Yang Perlu Dibuat</h2><div id="daftar"></div><p>Centang hanya tersimpan di perangkat ini.</p></div>
+  <div class="kerja"><h2>Yang Perlu Dibuat</h2><div id="daftar"></div><div class="alat"><a id="ke-desain" href="desain/index.html">Buat Thumbnail dan Story</a><a id="ke-arsip" href="arsip/index.html">Buka Arsip Tanggal Ini</a></div><p>Centang hanya tersimpan di perangkat ini.</p></div>
 </div></section>
 
 <style>
@@ -119,7 +126,7 @@ footer{border-top:2px solid var(--tinta);padding:1.5rem 0 2.5rem;font-size:var(-
   <p>Diisi satu per satu.</p>
   <ul>
     <li><strong>Arsip Tata Ibadah</strong><span>Indeks sudah ada, belum dihubungkan</span></li>
-    <li><strong><a href="desain/index.html" style="color:var(--bata)">Template Thumbnail dan Story</a></strong><span>Versi pertama, bisa dipakai</span></li>
+    <li><strong>Bank Template per Masa Gerejawi</strong><span>Disiapkan bertahap</span></li>
     <li><strong>SOP Tim</strong><span>Belum ditulis</span></li>
   </ul>
 </div></section>
@@ -180,6 +187,7 @@ footer{border-top:2px solid var(--tinta);padding:1.5rem 0 2.5rem;font-size:var(-
       c.onchange = () => { if (c.checked) simpan[kunci] = 1; else delete simpan[kunci]; try { localStorage.setItem('kerja-2027', JSON.stringify(simpan)); } catch (e) {} };
       l.append(c, el('span', k[0].toUpperCase() + k.slice(1))); return l;
     }));
+    $('ke-desain').href = 'desain/index.html?tgl=' + x.tgl; $('ke-arsip').href = 'arsip/index.html?tgl=' + x.tgl;
     tombol.forEach((t, n) => t.setAttribute('aria-pressed', n === pilih));
     $('mundur').disabled = pilih === 0; $('maju').disabled = pilih === K.length - 1;
   }

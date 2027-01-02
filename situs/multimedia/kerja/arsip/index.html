@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Arsip Kebaktian</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:PJS;font-weight:400;src:url(../../../fonts/PlusJakartaSans-Regular.ttf)}
+@font-face{font-family:PJS;font-weight:600;src:url(../../../fonts/PlusJakartaSans-SemiBold.ttf)}
+@font-face{font-family:PJS;font-weight:800;src:url(../../../fonts/PlusJakartaSans-ExtraBold.ttf)}
+:root{color-scheme:light;--kertas:#FFF8F0;--tinta:#35241F;--redup:#6E5A53;--bata:#9C4029;--peach:#FBE3D3;--garis:#35241F2E}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--kertas);color:var(--tinta);font:400 16px/1.5 PJS,system-ui,sans-serif;overflow-wrap:break-word}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.25rem;font-weight:800;margin-bottom:.5rem}
+b{font-weight:600}
+a{color:var(--bata)}
+.wadah{max-width:1080px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 4rem}
+.atas{border-bottom:2px solid var(--tinta);padding-bottom:1.25rem;margin-bottom:1.5rem}
+.atas p,.ket{color:var(--redup);max-width:62ch}
+.atas p{margin-top:.5rem}
+.ket{font-size:.875rem;margin-top:.4rem}
+nav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.5rem}
+nav a{display:flex;align-items:center;min-height:44px}
+label{display:block;font-weight:600;font-size:.9rem;margin-top:1rem}
+input,select,textarea{display:block;width:100%;margin-top:.25rem;font:400 1rem PJS,system-ui,sans-serif;color:inherit;background:#fff;border:1px solid #35241F80;border-radius:3px;padding:.6rem .7rem;min-height:46px}
+textarea{resize:vertical}
+button,.tombol{display:inline-flex;align-items:center;justify-content:center;font:600 1rem PJS,system-ui,sans-serif;min-height:46px;padding:0 1.1rem;border-radius:3px;border:1px solid var(--bata);background:var(--bata);color:#fff;cursor:pointer;text-decoration:none}
+.tepi{background:none;color:var(--tinta);border-color:var(--tinta)}
+:focus-visible{outline:3px solid var(--bata);outline-offset:2px}
+.pilih{display:flex;gap:.6rem;align-items:end;max-width:560px}
+.pilih label{flex:1;margin:0}
+.catatan{list-style:none;padding:0;margin:1.75rem 0;border-bottom:1px solid var(--garis)}
+.catatan a{display:grid;grid-template-columns:clamp(96px,26vw,192px) 1fr;gap:1rem 1.25rem;align-items:center;padding:1rem 0;border-top:1px solid var(--garis);color:inherit;text-decoration:none}
+.catatan a:hover b{text-decoration:underline;text-underline-offset:3px}
+.catatan img,.kotak{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--peach)}
+.catatan b{display:block;font-size:1.1rem;line-height:1.3}
+.catatan span{display:block;color:var(--redup);font-size:.9rem}
+.cadangan{background:var(--peach);padding:1.25rem 1.4rem}
+.deret{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.dua{display:grid;gap:2rem}
+@media(min-width:860px){.dua{grid-template-columns:1fr 1fr;gap:3rem;align-items:start}}
+#kecil{display:block;width:100%;border:1px solid var(--garis)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.25rem;margin-top:1rem}
+dt{color:var(--redup)}dd{margin:0;font-weight:600}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:1.25rem;margin-top:1.25rem}
+figure{margin:0}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--peach)}
+figcaption{display:flex;gap:1.25rem}
+figcaption a,figcaption button{min-height:44px;padding:0;border:0;background:none;color:var(--bata);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+#status:not(:empty){margin-bottom:1.25rem;font-weight:600}
+section{margin-top:2.5rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><div class="wadah">
+<div class="atas">
+  <h1 id="judul">Arsip Kebaktian</h1>
+  <p id="anak">Catatan setiap kebaktian: desain, foto, link siaran, dan catatan tim.</p>
+  <nav><a href="../index.html">Ruang Kerja Multimedia</a><a href="index.html" id="ke-daftar" hidden>Semua Arsip</a></nav>
+</div>
+<p id="status" role="status"></p>
+
+<main id="daftar" hidden>
+  <div class="pilih"><label>Buka Tanggal<select id="tanggal"></select></label><button type="button" id="buka">Buka</button></div>
+  <ul class="catatan" id="isi"></ul>
+  <div class="cadangan">
+    <h2>Cadangan dan Pindah Komputer</h2>
+    <p>Arsip hanya ada di browser ini. Kalau data browser dihapus, arsip ikut hilang. Unduh cadangan secara rutin, lalu pulihkan berkas itu di Mac atau PC lain.</p>
+    <div class="deret"><button type="button" id="ekspor">Unduh Cadangan</button><button type="button" class="tepi" id="impor">Pulihkan Cadangan</button><input type="file" id="berkas-cadangan" accept=".json,application/json" hidden></div>
+    <p class="ket">Berkas cadangan berisi foto dan catatan tim. Simpan di tempat pribadi, jangan di folder website.</p>
+  </div>
+</main>
+
+<main id="rinci" hidden>
+  <div class="dua">
+    <div>
+      <img id="kecil" alt="Pratinjau thumbnail" hidden>
+      <dl id="data"></dl>
+      <div class="deret"><a class="tombol" id="ke-desain">Buka Desain</a></div>
+    </div>
+    <div>
+      <label style="margin-top:0">Link Siaran YouTube<input id="youtube" type="url" maxlength="300" placeholder="https://youtu.be/"></label>
+      <p class="ket"><a id="tonton" target="_blank" rel="noopener noreferrer" hidden>Buka Siaran</a></p>
+      <label>Catatan Tim<textarea id="catatan" rows="6" maxlength="5000"></textarea></label>
+      <p class="ket">Misalnya petugas, kendala suara, atau hal yang perlu diperbaiki. Jangan menulis nama orang sakit atau nomor HP.</p>
+    </div>
+  </div>
+  <section>
+    <h2>Foto Kebaktian</h2>
+    <p class="ket">Foto dikecilkan dan data lokasinya dihapus. Simpan foto aslinya di tempat lain. Jangan memakai wajah anak tanpa izin orang tuanya.</p>
+    <div class="deret"><button type="button" id="tambah">Tambah Foto</button><input type="file" id="berkas-foto" accept="image/jpeg,image/png,image/webp" multiple hidden></div>
+    <div class="album" id="album"></div>
+  </section>
+  <section><button type="button" class="tepi" id="hapus">Hapus Arsip Tanggal Ini</button></section>
+</main>
+</div>
+<script src="../data.js"></script>
+<script src="arsip.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), K = window.KALENDER;
+  const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const tanggal = t => { const [a, b, c] = t.split('-').map(Number); return `${HARI[new Date(a, b - 1, c).getDay()]}, ${c} ${BULAN[b - 1]} ${a}`; };
+  const el = (t, teks) => { const e = document.createElement(t); if (teks) e.textContent = teks; return e; };
+  const kabar = t => { $('status').textContent = t; };
+  const GAGAL = 'Gagal menyimpan. Penyimpanan browser penuh atau diblokir.';
+  const unduh = (b, nama) => { const a = el('a'), u = URL.createObjectURL(b); a.href = u; a.download = nama; a.click(); setTimeout(() => URL.revokeObjectURL(u), 10000); };
+  // Minta browser tidak membersihkan arsip sendiri saat ruang penyimpanan menipis
+  const awetkan = () => navigator.storage?.persist?.().catch(() => {});
+  const q = new URLSearchParams(location.search).get('tgl'), tgl = ARSIP.sah(q) ? q : null;
+  const diKalender = t => K.find(x => x.tgl === t);
+
+  async function daftar() {
+    $('daftar').hidden = false;
+    const semua = await ARSIP.semua(), d = new Date(), kini = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+    $('tanggal').replaceChildren(...K.map(x => { const o = new Option(`${tanggal(x.tgl)}: ${x.nama}`, x.tgl); return o; }));
+    $('tanggal').value = (K.find(x => x.tgl >= kini) || K[K.length - 1]).tgl;
+    $('isi').replaceChildren(...semua.map(r => {
+      const l = el('li'), a = el('a'), t = el('div'), s = r.isian || {}; a.href = '?tgl=' + r.tgl;
+      let g; if (r.kecil) { g = el('img'); g.alt = ''; g.src = URL.createObjectURL(r.kecil); } else { g = el('div'); g.className = 'kotak'; }
+      const isi = [r.album.length && r.album.length + ' foto', r.youtube && 'ada link siaran', r.catatan && 'ada catatan'].filter(Boolean).join(', ');
+      t.append(el('span', tanggal(r.tgl)), el('b', s.tema || s.nama || diKalender(r.tgl)?.nama || 'Tanpa tema'), el('span', s.pelayanPagi), el('span', isi));
+      a.append(g, t); l.append(a); return l;
+    }));
+    if (!semua.length) $('isi').replaceChildren(el('li', 'Belum ada arsip. Arsip terisi saat desain disimpan, atau buka satu tanggal di atas.'));
+    $('ekspor').disabled = !semua.length;
+  }
+  $('buka').onclick = () => { location.href = '?tgl=' + $('tanggal').value; };
+  $('ekspor').onclick = async () => {
+    kabar('Menyiapkan cadangan…');
+    try { unduh(await ARSIP.ekspor(), `Arsip Kebaktian ${new Date().toLocaleDateString('sv')}.json`); kabar('Cadangan diunduh. Simpan di tempat pribadi.'); }
+    catch (e) { kabar('Cadangan gagal dibuat.'); }
+  };
+  $('impor').onclick = () => $('berkas-cadangan').click();
+  $('berkas-cadangan').onchange = async e => {
+    const b = e.target.files[0]; e.target.value = ''; if (!b) return;
+    try { const n = await ARSIP.impor(b); awetkan(); await daftar(); kabar(`${n} kebaktian dipulihkan dari cadangan.`); }
+    catch (x) { kabar('Berkas ini tidak bisa dipulihkan. Pilih berkas yang diunduh dari tombol Unduh Cadangan.'); }
+  };
+
+  let alamat = [];
+  function rinci(r) {
+    alamat.forEach(u => URL.revokeObjectURL(u)); alamat = [];
+    const url = b => { const u = URL.createObjectURL(b); alamat.push(u); return u; }, s = r?.isian || {};
+    $('kecil').hidden = !r?.kecil; if (r?.kecil) $('kecil').src = url(r.kecil);
+    const jam = [s.jamPagi, s.jamSore].filter(Boolean).join(' dan ');
+    $('data').replaceChildren(...[['Tema', s.tema], ['Bacaan', s.ayat], ['Jam', jam && jam + ' WITA'], ['Pelayan', s.pelayanPagi], ['Pelayan Sore', s.pelayanSore]].filter(x => x[1]).flatMap(x => [el('dt', x[0]), el('dd', x[1])]));
+    $('hapus').hidden = !r;
+    $('album').replaceChildren(...(r?.album || []).map((a, i) => {
+      const f = el('figure'), g = el('img'), c = el('figcaption'), u = el('a', 'Unduh'), h = el('button', 'Hapus');
+      g.src = u.href = url(a.gambar); g.alt = `Foto ${i + 1}`; g.loading = 'lazy'; u.download = `${tgl} Foto ${i + 1}.jpg`; h.type = 'button'; h.setAttribute('aria-label', `Hapus foto ${i + 1}`);
+      h.onclick = async () => {
+        if (!confirm('Hapus foto ini dari arsip?')) return;
+        try { rinci(await ARSIP.ubah(tgl, l => ({album: l.album.filter(x => x.id !== a.id)}))); kabar('Foto dihapus.'); } catch (e) { kabar(GAGAL); }
+      };
+      c.append(u, h); f.append(g, c); return f;
+    }));
+  }
+  const tautan = () => { const ok = /^https:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\//.test($('youtube').value.trim()); $('tonton').hidden = !ok; if (ok) $('tonton').href = $('youtube').value.trim(); };
+
+  async function bukaTanggal() {
+    const k = diKalender(tgl), r = await ARSIP.ambil(tgl);
+    $('rinci').hidden = $('ke-daftar').hidden = false;
+    $('judul').textContent = r?.isian?.nama || k?.nama || 'Kebaktian'; $('anak').textContent = tanggal(tgl); document.title = tanggal(tgl) + ' | Arsip Kebaktian';
+    $('ke-desain').href = '../desain/index.html?tgl=' + tgl;
+    $('youtube').value = r?.youtube || ''; $('catatan').value = r?.catatan || ''; tautan(); rinci(r);
+    let jam, kotor = false;
+    const simpan = async () => {
+      clearTimeout(jam); if (!kotor) return; kotor = false;
+      const youtube = $('youtube').value.trim(), catatan = $('catatan').value;
+      try { await ARSIP.ubah(tgl, () => ({youtube, catatan})); $('hapus').hidden = false; kabar('Tersimpan di perangkat ini.'); } catch (e) { kotor = true; kabar(GAGAL); }
+    };
+    for (const i of ['youtube', 'catatan']) $(i).oninput = () => { tautan(); kotor = true; clearTimeout(jam); jam = setTimeout(simpan, 400); };
+    addEventListener('pagehide', simpan);
+    $('tambah').onclick = () => $('berkas-foto').click();
+    $('berkas-foto').onchange = async e => {
+      const pilihan = [...e.target.files], gagal = []; e.target.value = ''; if (!pilihan.length) return;
+      awetkan(); $('tambah').disabled = true; let n = 0;
+      for (const b of pilihan) {
+        kabar(`Menyimpan foto ${n + gagal.length + 1} dari ${pilihan.length}…`);
+        try {
+          const gambar = await ARSIP.kecilkan(b), id = Date.now().toString(36) + Math.random().toString(36).slice(2);
+          rinci(await ARSIP.ubah(tgl, l => ({album: [...l.album, {id, nama: b.name, gambar}]}))); n++;
+        } catch (x) { gagal.push(b.name); }
+      }
+      $('tambah').disabled = false;
+      kabar(`${n} foto tersimpan di perangkat ini.` + (gagal.length ? ` Tidak bisa disimpan: ${gagal.join(', ')}. Foto HEIC dari iPhone perlu diubah ke JPG dulu.` : ''));
+    };
+    $('hapus').onclick = async () => {
+      if (!confirm(`Hapus seluruh arsip ${tanggal(tgl)}, termasuk foto dan catatannya? Ini tidak bisa dibatalkan.`)) return;
+      clearTimeout(jam); kotor = false;
+      try {
+        await ARSIP.hapus(tgl);
+        // Isian terakhir pembuat desain ikut dibuang, supaya arsip ini tidak muncul lagi
+        const s = JSON.parse(localStorage.getItem('desain-mingguan') || 'null'); if (s?.tgl === tgl) localStorage.removeItem('desain-mingguan');
+        location.href = 'index.html';
+      } catch (e) { kabar('Gagal menghapus.'); }
+    };
+  }
+  (tgl ? bukaTanggal() : daftar()).catch(() => kabar('Arsip tidak bisa dibuka. Browser memblokir penyimpanan, misalnya dalam mode samaran.'));
+}
+</script>
+</body>
+</html>

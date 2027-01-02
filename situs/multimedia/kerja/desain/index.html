@@ -47,7 +47,8 @@ figcaption b{font-weight:600}
 <body><div class="wadah">
 <div class="atas">
   <h1>Pembuat Thumbnail dan Story</h1>
-  <p>Isi dari warta, periksa gambarnya, lalu unduh. Isian dan foto hanya diproses di perangkat ini, tidak dikirim ke mana pun. <a href="../index.html">Ruang Kerja Multimedia</a></p>
+  <p>Isi dari warta, periksa gambarnya, lalu unduh. Isian dan foto hanya diproses di perangkat ini, tidak dikirim ke mana pun.</p>
+  <p><a href="../index.html">Ruang Kerja Multimedia</a> &nbsp; <a id="ke-arsip" href="../arsip/index.html">Arsip Kebaktian</a></p>
 </div>
 <div class="dua">
 <form id="isi" autocomplete="off" onsubmit="return false">
@@ -67,7 +68,7 @@ figcaption b{font-weight:600}
   <fieldset><legend>Foto</legend>
     <label>Foto Bawaan<select name="foto"></select></label>
     <label>Atau Pilih Foto Sendiri<input type="file" id="berkas" accept="image/jpeg,image/png,image/webp"></label>
-    <p class="ket" id="ket-foto">Foto sendiri perlu dipilih ulang kalau halaman ditutup. Jangan memakai wajah anak tanpa izin orang tuanya.</p>
+    <p class="ket" id="ket-foto">Foto sendiri ikut tersimpan di arsip tanggal ini. Jangan memakai wajah anak tanpa izin orang tuanya.</p>
     <label>Perbesar<input type="range" name="zoom" min="1" max="3" step=".05"></label>
     <label>Geser Kiri Kanan<input type="range" name="geserX" min="0" max="100"></label>
     <label>Geser Atas Bawah<input type="range" name="geserY" min="0" max="100"></label>
@@ -89,20 +90,23 @@ figcaption b{font-weight:600}
   <div class="judul-yt"><input id="judul" readonly aria-label="Judul video YouTube"><button type="button" id="salin">Salin</button></div>
   <div id="thumbnail"></div>
   <div id="story"></div>
-  <p style="margin-top:1.5rem"><button type="button" id="semua">Unduh Semua</button></p>
+  <p style="margin-top:1.5rem"><button type="button" id="semua">Unduh Semua</button> <button type="button" class="tepi" id="simpan">Simpan ke Arsip</button></p>
+  <p class="ket" id="status" role="status">Setiap perubahan tersimpan otomatis ke arsip di perangkat ini.</p>
 </div>
 </div></div>
 <script src="../data.js"></script>
 <script src="aset.js"></script>
 <script src="isian.js"></script>
 <script src="gambar.js"></script>
+<script src="../arsip/arsip.js"></script>
 <script>
 {
   const $ = i => document.getElementById(i), F = $('isi'), KUNCI = 'desain-mingguan';
   const JENIS = {thumbnail: 'Thumbnail Live', jadwal: 'Story Jadwal', pengumuman: 'Story Pengumuman', agenda: 'Story Agenda'};
   const perlu = {pengumuman: 'umumJudul', agenda: 'agenda'};
-  let d = {...ISIAN}, foto, fotoSendiri = null;
-  try { const s = JSON.parse(localStorage.getItem(KUNCI)); if (s && s.tgl >= ISIAN.tgl) d = {...d, ...s}; } catch (e) {}
+  let d = {...ISIAN}, foto, fotoSendiri = null, fotoBerkas = null, kotor = false;
+  const KET_FOTO = $('ket-foto').textContent;
+  try { const s = JSON.parse(localStorage.getItem(KUNCI)); if (s && s.tgl >= ISIAN.tgl) d = {...d, diubah: 1, ...s}; } catch (e) {}
   if (!ASET.foto[d.foto]) for (const k of ['foto','zoom','geserX','geserY']) d[k] = ISIAN[k];
   const pilihan = (s, isi) => isi.forEach(t => s.add(new Option(t, t)));
   pilihan(F.masa, DESAIN.masa); pilihan(F.foto, Object.keys(ASET.foto));
@@ -140,41 +144,88 @@ figcaption b{font-weight:600}
   }
 
   let antre = 0;
+  // Arsip: salinan isian dan pratinjau diambil saat gambar selesai, ditulis setengah detik kemudian
+  let tunda = null, jam;
+  function tulis() {
+    clearTimeout(jam); const t = tunda; tunda = null;
+    return t ? t().then(() => { $('status').textContent = `Tersimpan di arsip: ${DESAIN.tanggal(t.tgl).teks}. Hanya di perangkat ini.`; return true; },
+      () => { $('status').textContent = 'Belum tersimpan di arsip. Penyimpanan browser penuh atau diblokir. Unduh gambarnya dulu.'; return false; }) : Promise.resolve(true);
+  }
+  function catat() {
+    if (!ARSIP.sah(d.tgl)) return;
+    if (tunda && tunda.tgl !== d.tgl) tulis();
+    const {diubah, ...isian} = d, foto = fotoBerkas, k = document.createElement('canvas'); k.width = 640; k.height = 360;
+    k.getContext('2d').drawImage(kanvas.thumbnail, 0, 0, 640, 360);
+    tunda = async () => { const kecil = await new Promise(ok => k.toBlob(ok, 'image/jpeg', .85)); await ARSIP.ubah(isian.tgl, () => ({isian, foto, kecil})); };
+    tunda.tgl = d.tgl; clearTimeout(jam); jam = setTimeout(tulis, 500);
+  }
+  const kosong = tgl => {
+    d = {...ISIAN, tgl, nama: ''};
+    for (const x of ['tema','ayat','pelayanPagi','pelayanSore','umumJudul','umumBesar','umumIsi','agenda']) d[x] = '';
+    fotoSendiri = fotoBerkas = null; $('berkas').value = ''; $('ket-foto').textContent = KET_FOTO; dariPeta();
+  };
+  // Mengembalikan false kalau tanggal itu belum punya isian di arsip
+  async function dariArsip(tgl) {
+    const r = await ARSIP.ambil(tgl).catch(() => null);
+    if (!r || !r.isian) return false;
+    let f = null; if (r.foto) f = await DESAIN.muat(URL.createObjectURL(r.foto)).catch(() => null);
+    d = {...ISIAN, ...r.isian, tgl}; fotoSendiri = f; fotoBerkas = r.foto;
+    if (!ASET.foto[d.foto]) d.foto = ISIAN.foto;
+    $('berkas').value = ''; $('ket-foto').textContent = f ? 'Memakai foto sendiri dari arsip.' : KET_FOTO;
+    return true;
+  }
+
   async function gambar() {
     const n = ++antre;
     const f = fotoSendiri || await DESAIN.muat(ASET.foto[d.foto] || Object.values(ASET.foto)[0]);
     if (n !== antre) return;
     for (const r in JENIS) { kanvas[r].parentElement.hidden = !ada(r); if (ada(r)) await DESAIN.gambar(r, kanvas[r], d, f); if (n !== antre) return; }
     $('judul').value = `🔴LIVE! ${DESAIN.kebaktian(d.nama)} | ${DESAIN.tanggal(d.tgl).teks} | ${d.jamLive} WITA`.toUpperCase();
-    periksa();
+    periksa(); $('ke-arsip').href = '../arsip/index.html?tgl=' + d.tgl;
+    if (kotor) { kotor = false; catat(); }
   }
-  const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(d)); } catch (e) {} };
+  const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify({...d, diubah: kotor ? Date.now() : 0})); } catch (e) {} };
   const dariPeta = () => { const k = window.KALENDER.find(x => x.tgl === d.tgl); if (k) { d.nama = k.nama; if (DESAIN.masa.includes(k.masa)) d.masa = k.masa; } };
 
-  F.addEventListener('input', e => {
+  F.addEventListener('input', async e => {
     const k = e.target.name; if (!k || (k === 'tgl' && !e.target.value)) return;
     d[k] = e.target.type === 'range' ? +e.target.value : e.target.value;
-    if (k === 'tgl') { dariPeta(); keForm(); }
-    if (k === 'foto') { fotoSendiri = null; $('berkas').value = ''; d.zoom = 1; d.geserX = d.geserY = 50; keForm(); }
-    simpan(); gambar();
+    if (k === 'tgl') {
+      // Ganti tanggal: buka arsipnya kalau ada. Kalau belum ada, isian sekarang ikut terbawa dan baru diarsipkan saat diubah lagi.
+      const tgl = d.tgl; await tulis(); const lama = await dariArsip(tgl); if (d.tgl !== tgl) return;
+      if (!lama) dariPeta(); keForm(); simpan(); gambar(); return;
+    }
+    if (k === 'foto') { fotoSendiri = fotoBerkas = null; $('berkas').value = ''; $('ket-foto').textContent = KET_FOTO; d.zoom = 1; d.geserX = d.geserY = 50; keForm(); }
+    kotor = true; simpan(); gambar();
   });
   $('berkas').onchange = async e => {
     const b = e.target.files[0]; if (!b) return;
-    const u = URL.createObjectURL(b);
-    try { fotoSendiri = await DESAIN.muat(u); d.zoom = 1; d.geserX = 50; d.geserY = 20; keForm(); $('ket-foto').textContent = 'Memakai foto: ' + b.name; gambar(); }
+    try { const kecil = await ARSIP.kecilkan(b, 2400); fotoSendiri = await DESAIN.muat(URL.createObjectURL(kecil)); fotoBerkas = kecil; kotor = true; d.zoom = 1; d.geserX = 50; d.geserY = 20; keForm(); $('ket-foto').textContent = 'Memakai foto: ' + b.name; simpan(); gambar(); }
     catch (x) { e.target.value = ''; $('ket-foto').textContent = 'Foto ini tidak bisa dibuka. Pakai JPG atau PNG. Foto HEIC dari iPhone perlu diubah dulu.'; }
   };
-  $('baru').onclick = () => {
-    if (!confirm('Kosongkan isian dan lanjut ke kebaktian berikutnya?')) return;
-    const k = window.KALENDER.find(x => x.tgl > d.tgl);
-    if (k) d.tgl = k.tgl; dariPeta();
-    for (const x of ['tema','ayat','pelayanPagi','pelayanSore','umumJudul','umumBesar','umumIsi','agenda']) d[x] = '';
-    d.jamLive = d.jamPagi = '07.00'; d.jamSore = '17.00';
+  $('simpan').onclick = () => { catat(); return tulis(); };
+  $('baru').onclick = async () => {
+    const k = window.KALENDER.find(x => x.tgl > d.tgl); if (!k) return;
+    if (!confirm('Lanjut ke kebaktian berikutnya? Isian sekarang disimpan dulu di arsip.')) return;
+    catat(); if (!await tulis()) return;
+    if (!await dariArsip(k.tgl)) kosong(k.tgl);
     keForm(); simpan(); gambar();
   };
   $('salin').onclick = async () => { $('judul').select(); try { await navigator.clipboard.writeText($('judul').value); } catch (e) { document.execCommand('copy'); } $('salin').textContent = 'Tersalin'; setTimeout(() => $('salin').textContent = 'Salin', 1500); };
-  $('semua').onclick = async () => { for (const r in JENIS) if (ada(r)) await unduh(r); };
-  keForm(); gambar();
+  $('semua').onclick = async () => { catat(); for (const r in JENIS) if (ada(r)) await unduh(r); };
+  addEventListener('pagehide', tulis);
+  // Pembukaan: ?tgl= dari Ruang Kerja atau arsip. Tanpa itu, lanjutkan isian terakhir.
+  (async () => {
+    const q = new URLSearchParams(location.search).get('tgl'), {diubah, ...draf} = d;
+    if (diubah) {
+      // Isian terakhir yang belum sempat masuk arsip, misalnya halaman keburu ditutup
+      const r = await ARSIP.ambil(draf.tgl).catch(() => null);
+      if (!r || !r.isian || diubah > r.diubah) await ARSIP.ubah(draf.tgl, () => ({isian: draf})).catch(() => {});
+    }
+    const tgl = ARSIP.sah(q) ? q : d.tgl;
+    if (!await dariArsip(tgl) && tgl !== d.tgl) { if (tgl === ISIAN.tgl) d = {...ISIAN}; else kosong(tgl); }
+    keForm(); gambar();
+  })();
 }
 </script>
 </body>
