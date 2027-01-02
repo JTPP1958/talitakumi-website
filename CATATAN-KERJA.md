@@ -10,12 +10,12 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Ruang Kerja Multimedia (`situs/multimedia/kerja/`) punya tombol ke Pembuat Desain dan Arsip Kebaktian, langsung ke tanggal yang dipilih.
 - Arsip Kebaktian (`situs/multimedia/kerja/arsip/`): satu catatan per tanggal, berisi isian desain, foto desain sendiri, foto kebaktian, link YouTube, dan catatan tim.
 - Ruang Kerja terpasang di https://kerja-talitakumi.pages.dev (Cloudflare Pages, akun multimedia), dikunci satu username dan password. Tanpa login semua alamat ditolak, dan Ryan sudah berhasil masuk.
+- Ruang Kerja lama sudah diturunkan dari gmittalitakumi.org. Menayangkan situs sekarang lewat `bash alat/tayangkan.sh`.
 
 **Belum**
 - Hasil gambar belum dilihat di HP, YouTube, dan Instagram.
 
 **Berikutnya**
-- Turunkan Ruang Kerja lama dari gmittalitakumi.org: `bash alat/tayangkan.sh ya`, hanya setelah Ryan mengizinkan.
 - Bank template per masa gerejawi. Ryan membuat templatenya bertahap di Mac. Bentuk berkas dan cara memilihnya belum diputuskan.
 
 ## Yang Perlu Diingat
