@@ -81,6 +81,11 @@ figcaption{font-size:var(--s);color:var(--redup);margin-top:.5rem}
 .pita{background:var(--sage);padding:1.25rem 0;margin-bottom:1rem}
 .pita .wadah{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem;align-items:center}
 .pita strong{font-size:var(--m);font-weight:800}
+#detail-minggu .tema{font-size:var(--l);font-weight:800;line-height:1.2;letter-spacing:-.02em;text-wrap:balance;max-width:24ch;margin:.35rem 0 .9rem}
+#detail-minggu dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0;line-height:1.4}
+#detail-minggu dt{font-size:var(--s);color:var(--redup);align-self:baseline}
+#detail-minggu dd{margin:0;font-weight:600;align-self:baseline}
+#detail-minggu dd span{display:block}
 .album{display:grid;gap:.5rem;grid-template-columns:repeat(2,1fr);align-content:start}
 @media(min-width:800px){.album{grid-template-columns:repeat(3,1fr)}}
 .album.dua{grid-template-columns:repeat(2,1fr)}

@@ -23,6 +23,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Lirik lagu dimuat lengkap dari file sekretariat (keputusan Ryan, 2 Januari 2027). Izin penerbit lagu belum dipastikan.
 - PDF liturgi adalah file sekretariat yang disimpan dari Word. Halamannya diurutkan dari susunan cetak lipat, isinya tidak diubah selain salah ketik di sampul.
 - Cetak PDF warta: `bash alat/cetak-pdf.sh FOLDER NAMA.pdf` (Mac). Ulangi setiap kali halamannya diubah.
+- Kotak hijau di beranda (`#detail-minggu`): tema, bacaan, pelayan firman, dan jam. **Setiap pekan ganti `data-tgl` dan isinya.** Kalau tanggalnya tidak cocok, yang tampil hanya teks umum. Pindah ke Minggu berikutnya pukul 19.00 WITA.
 - Di bawah foto utama homepage ada bilah "Liturgi" dan "Warta" dengan tanggalnya. **Setiap pekan, ganti tautan dan tanggal keduanya** (`.langsung` di `situs/index.html`).
 
 **Kalender Gerejawi** (sudah tayang)
