@@ -11,11 +11,13 @@
 @font-face{font-family:PJS;font-weight:400;font-display:swap;src:url(../../fonts/PlusJakartaSans-Regular.ttf),url(fonts/PlusJakartaSans-Regular.ttf)}
 @font-face{font-family:PJS;font-weight:600;font-display:swap;src:url(../../fonts/PlusJakartaSans-SemiBold.ttf),url(fonts/PlusJakartaSans-SemiBold.ttf)}
 @font-face{font-family:PJS;font-weight:800;font-display:swap;src:url(../../fonts/PlusJakartaSans-ExtraBold.ttf),url(fonts/PlusJakartaSans-ExtraBold.ttf)}
-:root{color-scheme:light;--kertas:#FFF8F0;--tinta:#35241F;--redup:#6E5A53;--bata:#9C4029;--peach:#FBE3D3;--garis:#35241F2E}
+:root{color-scheme:light;--kertas:#FFF8F0;--tinta:#35241F;--redup:#6E5A53;--bata:#9C4029;--peach:#FBE3D3;--garis:#35241F2E;--s:.875rem;--d:1rem;--m:1.25rem;--l:1.563rem;--xl:2.441rem}
+@media(min-width:900px){:root{--l:1.777rem;--xl:3.157rem}}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{background:var(--kertas);color:var(--tinta);font:400 16px/1.55 PJS,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+h2{font-size:var(--l)}
+b,strong{font-weight:600}
 .wadah{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
 button{font:600 1rem PJS,system-ui,sans-serif;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--bata);outline-offset:3px}
@@ -27,23 +29,23 @@ button{font:600 1rem PJS,system-ui,sans-serif;color:inherit;cursor:pointer}
 <style>
 header .wadah{display:flex;align-items:center;gap:.75rem;padding-block:.8rem}
 header strong{display:block;font-weight:800;line-height:1.2}
-header span{font-size:.85rem;color:var(--redup)}
+header span{font-size:var(--s);color:var(--redup)}
 #minggu{transition:background .25s,color .25s;border-block:2px solid var(--tinta)}
 #minggu .wadah{display:grid;gap:2rem;padding-block:clamp(1.5rem,4vw,3rem)}
-#minggu h1{font-size:clamp(2.3rem,7vw,4.6rem);line-height:1;letter-spacing:-.04em}
-#tanggal{font-weight:600;font-size:1.15rem;margin-bottom:.75rem}
-#arti{margin-top:1rem;font-size:1.1rem;max-width:44ch}
+#minggu h1{font-size:var(--xl);line-height:1.08;letter-spacing:-.03em}
+#tanggal{font-weight:600;margin-bottom:.75rem}
+#arti{margin-top:1rem;font-size:var(--m);line-height:1.5;max-width:44ch}
 #ciri{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:1.25rem;font-weight:600}
-#catatan{margin-top:1rem;max-width:52ch;font-size:.95rem}
+#catatan{margin-top:1rem;max-width:52ch}
 .geser{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem}
 .geser button{min-height:46px;padding:0 1.1rem;background:transparent;border:2px solid currentColor;border-radius:3px}
-@media(max-width:600px){.geser{flex-wrap:nowrap;gap:.4rem}.geser button{flex:1 1 auto;padding:0 .2rem;font-size:clamp(.85rem,4.1vw,1rem);white-space:nowrap}}
+@media(max-width:600px){.geser{flex-wrap:nowrap;gap:.4rem}.geser button{flex:1 1 auto;padding:0 .2rem;font-size:clamp(.875rem,4.1vw,1rem);white-space:nowrap}}
 .kerja{background:#fff;color:var(--tinta);border:2px solid var(--tinta);padding:1.25rem 1.4rem;align-self:start}
-.kerja h3{font-size:1.3rem;margin-bottom:.5rem}
+.kerja h2{font-size:var(--m);margin-bottom:.75rem}
 .kerja label{display:flex;align-items:center;gap:.9rem;min-height:52px;border-top:1px solid var(--garis);font-weight:600;cursor:pointer}
 .kerja input{width:24px;height:24px;accent-color:var(--bata);flex:none}
 .kerja input:checked+span{text-decoration:line-through;color:var(--redup)}
-.kerja p{font-size:.85rem;color:var(--redup);border-top:1px solid var(--garis);padding-top:.75rem}
+.kerja p{font-size:var(--s);color:var(--redup);border-top:1px solid var(--garis);padding-top:.75rem}
 @media(min-width:900px){#minggu .wadah{grid-template-columns:1.7fr 1fr;gap:3rem}}
 </style>
 <header><div class="wadah">
@@ -61,17 +63,17 @@ header span{font-size:.85rem;color:var(--redup)}
     <p id="catatan"></p>
     <div class="geser"><button id="mundur">Sebelumnya</button><button id="kini">Minggu Ini</button><button id="maju">Berikutnya</button></div>
   </div>
-  <div class="kerja"><h3>Yang Perlu Dibuat</h3><div id="daftar"></div><p>Centang hanya tersimpan di perangkat ini.</p></div>
+  <div class="kerja"><h2>Yang Perlu Dibuat</h2><div id="daftar"></div><p>Centang hanya tersimpan di perangkat ini.</p></div>
 </div></section>
 
 <style>
 #setahun{padding-block:clamp(2rem,6vw,4rem)}
-#setahun .ket{font-size:.95rem;margin:-.75rem 0 1.25rem}
+#setahun .ket{margin:-.75rem 0 1.25rem}
 .ket u{font-weight:800;text-underline-offset:3px}
 #setahun h2+p,#warna h2+p,#nanti h2+p{color:var(--redup);margin:.6rem 0 1.5rem;max-width:60ch}
-.bln{display:grid;grid-template-columns:5.4rem 1fr;gap:.75rem;align-items:center;padding:.3rem 0}
-.bln>b{font-size:1.15rem;line-height:1.15}
-.bln small{display:block;font-weight:600;font-size:.8rem;color:var(--bata);letter-spacing:0}
+.bln{display:grid;grid-template-columns:6rem 1fr;gap:.75rem;align-items:center;padding:.3rem 0}
+.bln>b{font-weight:800;line-height:1.15}
+.bln small{display:block;font-weight:600;font-size:var(--s);color:var(--bata);letter-spacing:0}
 .tgl{display:flex;gap:4px;flex-wrap:wrap}
 .tgl button{flex:1 1 34px;max-width:52px;min-height:46px;padding:0;border:1px solid #35241F55;border-radius:3px;text-align:center;line-height:1.15}
 .tgl button span{display:none}
@@ -80,8 +82,8 @@ header span{font-size:.85rem;color:var(--redup)}
 @media(min-width:900px){
   .bln{grid-template-columns:8.5rem 1fr}
   .tgl{flex-wrap:nowrap}
-  .tgl button{flex:1 1 0;max-width:none;min-height:60px;padding:.4rem .6rem;text-align:start;font-size:1.05rem;overflow:hidden}
-  .tgl button span{display:block;font-size:.82rem;font-weight:600;line-height:1.2}
+  .tgl button{flex:1 1 0;max-width:none;min-height:60px;padding:.4rem .6rem;text-align:start;overflow:hidden}
+  .tgl button span{display:block;font-size:var(--s);font-weight:600;line-height:1.2}
   .tgl .besar{text-decoration:none}
   #setahun .ket{display:none}
 }
@@ -98,15 +100,13 @@ header span{font-size:.85rem;color:var(--redup)}
 #kamus{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 #kamus i{display:block;height:64px;border:1px solid #35241F55;margin-bottom:.7rem}
 @media(max-width:600px){#kamus>div{display:grid;grid-template-columns:72px 1fr;column-gap:1rem}#kamus i{grid-row:1/4;height:100%;min-height:72px;margin:0}}
-#kamus h3{font-size:1.15rem;letter-spacing:-.01em}
-#kamus b{display:block;font-weight:600;font-size:.92rem;margin:.2rem 0}
-#kamus p{font-size:.95rem}
+#kamus h3{font-size:var(--m);line-height:1.35;letter-spacing:-.01em}
+#kamus b{display:block;font-weight:600;font-size:var(--s);line-height:1.5;margin:.2rem 0 .4rem}
 #nanti{padding-block:clamp(2rem,6vw,4rem)}
 #nanti li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1.5rem;padding:.9rem 0;border-top:1px solid var(--garis)}
 #nanti ul{list-style:none;padding:0;max-width:760px}
-#nanti strong{font-weight:600;font-size:1.1rem}
-#nanti li span{color:var(--redup)}
-footer{border-top:2px solid var(--tinta);padding:1.5rem 0 2.5rem;font-size:.88rem;color:var(--redup)}
+#nanti li span{color:var(--redup);font-size:var(--s)}
+footer{border-top:2px solid var(--tinta);padding:1.5rem 0 2.5rem;font-size:var(--s);color:var(--redup)}
 </style>
 <section id="warna"><div class="wadah">
   <h2>Arti Setiap Warna</h2>
