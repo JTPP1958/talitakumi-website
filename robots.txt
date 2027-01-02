@@ -1,2 +1,5 @@
+# Selama situs masih draft, semua halaman ditutup dari mesin pencari.
+# Kalau nanti dibuka: hapus baris "Disallow: /" saja. Baris PDF warta TETAP dipasang, karena memuat nama petugas.
 User-agent: *
 Disallow: /
+Disallow: /warta/*.pdf
