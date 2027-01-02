@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://gmittalitakumi.org/">
 <meta property="og:site_name" content="GMIT Jemaat Talitakumi Pasir Panjang">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="gaya.css?v=19">
+<link rel="stylesheet" href="gaya.css?v=22">
 </head>
 <body>
 <header><div class="wadah">
@@ -56,8 +56,15 @@
     <a href="warta/2027-01-03/"><strong>Warta</strong><span>Minggu, 3 Januari</span></a>
   </div></div>
   <div class="pita"><div class="wadah">
-    <div><strong id="minggu-ini">Setiap Hari Minggu</strong><br><span id="jam-ini">Kebaktian pagi 07.00 WITA, disiarkan langsung</span></div>
-    <a class="tombol" href="https://www.youtube.com/@MultimediaTalitakumi/streams" target="_blank" rel="noopener">Tonton di YouTube</a>
+    <strong id="minggu-ini">Setiap Hari Minggu</strong>
+    <span id="jam-ini">Kebaktian pagi 07.00 WITA ·</span>
+    <!-- Setiap pekan, ganti data-tgl dan isinya sesuai warta. Hanya tampil kalau tanggalnya cocok dengan Minggu di atas -->
+    <div id="detail-minggu" data-tgl="2027-01-03" hidden>
+      <p class="tema">Hidup Manusia dalam Tangan Tuhan</p>
+      <p>Amsal 16:1-9 · <span>Pdt. Ellen Th. Bailaen-Manafe</span></p>
+    </div>
+    <span id="jam-detail" hidden>07.00 WITA ·</span>
+    <a href="https://www.youtube.com/@MultimediaTalitakumi/streams" target="_blank" rel="noopener">Tonton di YouTube</a>
   </div></div>
   <div class="wadah sambut">
     <div class="judul"><h2 class="besar">Mari Berjalan Bersama</h2><p>Website ini teman jalan jemaat sepanjang pekan. Di sini ada jadwal, kabar, dan cerita kita.</p></div>
@@ -362,6 +369,8 @@ if('IntersectionObserver' in window){
   // Hari raya yang jatuh pada hari Minggu: jamnya tidak mengikuti jadwal mingguan. Tambah tanggal di sini tiap tahun.
   var raya={'2027-03-28':'Paskah','2027-05-16':'Pentakosta'}[w.toISOString().slice(0,10)];
   if(raya) document.getElementById('jam-ini').textContent='Hari Raya '+raya+'. Jam kebaktian diumumkan tersendiri.';
+  var d=document.getElementById('detail-minggu');
+  if(d.dataset.tgl===w.toISOString().slice(0,10)){ d.hidden=false; document.getElementById('jam-detail').hidden=false; document.getElementById('jam-ini').hidden=true; }
 })();
 </script>
 <script src="sulur.js?v=4"></script>
