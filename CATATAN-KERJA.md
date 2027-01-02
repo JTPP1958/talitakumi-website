@@ -10,6 +10,11 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Mesin pencari: halaman warta memakai `noindex` dan PDF ditutup di `robots.txt`. Keduanya tetap dipasang walaupun situs nanti dibuka untuk Google.
 - Keputusan Ryan: versi web disaring, dokumen asli tetap lengkap dan tidak diunggah. Tidak dimuat di web: nama orang sakit, nama ulang tahun, nomor HP, alamat pastori, lirik lengkap, dan artikel salinan Wikipedia. Nama petugas tetap dimuat. Daftar periksa disimpan di `hasil/warta/`, tidak ikut ke GitHub.
 
+**Liturgi**
+- Terpisah dari Warta: bagian `#liturgi` di beranda, daftar di `situs/liturgi/index.html`, halaman per tanggal di `situs/liturgi/TAHUN-BULAN-TANGGAL/`. Urutan nyanyian hanya di Liturgi, warta cukup menautkan. Sudah jadi, belum tayang.
+- Lagu hanya nomor, judul, dan bait. Lirik tidak dimuat.
+- Cetak PDF warta atau liturgi: `bash alat/cetak-pdf.sh FOLDER NAMA.pdf` (Mac). Ulangi setiap kali halamannya diubah.
+
 **Berita Dukacita**
 - Bagian sendiri di beranda (`#dukacita` di `situs/index.html`), di atas Kebaktian. Satu `div.rubrik` per berita, terbaru paling atas. `data-sampai` adalah hari terakhir tampil, tiga hari sesudah penguburan. Kalau tidak ada berita, bagiannya hilang sendiri.
 - Kalau jadwal berubah: ganti di beranda beserta jam "Diperbarui", dan di halaman warta pekan itu kalau juga dimuat, lalu cetak ulang PDF.

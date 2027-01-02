@@ -33,7 +33,7 @@ nav{display:none;border-top:1px solid var(--garis)}
 nav.buka{display:block}
 nav a{display:block;color:var(--tinta);text-decoration:none;padding:.7rem 0;border-bottom:1px solid var(--garis)}
 nav a[aria-current]{color:var(--bata);font-weight:600}
-@media(min-width:1000px){
+@media(min-width:1140px){
   header .wadah{display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
   #tombol-menu{display:none}
   nav{display:flex;gap:clamp(.8rem,3.6vw - 1.45rem,1.4rem);border:0}
@@ -51,7 +51,7 @@ details[open]>summary{margin-bottom:1rem}
 .js .muncul{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
 .js .muncul.tampil{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .muncul{opacity:1;transform:none;transition:none}}
-@media(max-width:999px){nav.buka{max-height:70vh;overflow:auto}}
+@media(max-width:1139px){nav.buka{max-height:70vh;overflow:auto}}
 .judul{margin-bottom:1.5rem}
 .judul p{color:var(--redup);margin-top:.75rem}
 /* Susunan seperti halaman warta: judul rubrik di kiri, isi di kanan */
@@ -239,3 +239,7 @@ header{view-transition-name:atas}
 .artikel .bekal li::marker{color:var(--bata);font-weight:800}
 .artikel .pasang .album{margin:0}
 @media(max-width:599px){.artikel .pasang .album{grid-template-columns:1fr}}
+
+/* Kalau jumlah penunjuk tidak pas, yang terakhir memenuhi barisnya */
+@media(min-width:600px) and (max-width:899px){.jalan li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:900px){.jalan li:last-child:nth-child(3n+1){grid-column:1/-1}}

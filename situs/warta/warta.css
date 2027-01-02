@@ -15,11 +15,20 @@
 .petugas dd{margin:-.6rem 0 0}
 @media(min-width:600px){.petugas{grid-template-columns:12rem 1fr;gap:.6rem 1.25rem}.petugas dd{margin:0}.petugas dd+dt{margin:0}}
 .warta summary h3{margin:0}
+/* Liturgi: siapa berbicara di kiri, ucapannya di kanan; nyanyian diberi warna */
+.ucap,.lagu{display:grid;gap:.15rem 1.25rem;margin-top:1rem}
+.lagu{background:var(--peach);padding:1rem 1.25rem;border-radius:3px;margin-top:1.25rem}
+.warta .lagu h3{margin:0;font-size:var(--m);font-weight:800;line-height:1.35}
+.sikap{font-size:var(--s);color:var(--bata);font-weight:600;margin-top:1rem}
+@media(min-width:600px){.ucap,.lagu{grid-template-columns:7rem 1fr}}
 .nama{list-style:none;padding:0;margin-top:.5rem}
 .nama li{padding:.2rem 0;break-inside:avoid}
 .hari{margin-top:1.25rem}
 @media(min-width:600px){.nama{columns:2;column-gap:2rem}}
 @media print{
+  .ucap,.lagu{grid-template-columns:6.5rem 1fr;margin-top:.6rem}
+  .lagu{break-inside:avoid;padding:.6rem .9rem}.sikap{margin-top:.6rem}
+  .ucap p{orphans:3;widows:3}
   .nama{columns:2;column-gap:2rem}.nama li{padding:.05rem 0}
   .hari{break-inside:avoid;margin-top:.75rem}
   @page{size:A5;margin:13mm 12mm}
