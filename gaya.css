@@ -22,7 +22,6 @@ p{max-width:62ch;text-wrap:pretty}
 a{color:var(--bata);text-underline-offset:.2em;text-decoration-thickness:1px}
 .wadah{width:100%;max-width:1120px;margin:0 auto;padding:0 1.25rem}
 @media(min-width:900px){.wadah{padding:0 2.5rem}}
-.draf{font-size:var(--s);color:var(--redup);border-bottom:1px solid var(--garis);padding:.35rem 0}
 header{position:sticky;top:0;z-index:5;background:var(--kertas);border-bottom:2px solid var(--tinta)}
 .atas{display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:4.25rem}
 .merek{color:var(--tinta);text-decoration:none;font-weight:800;font-size:.74rem;line-height:1.35;display:flex;align-items:center;gap:.6rem}
