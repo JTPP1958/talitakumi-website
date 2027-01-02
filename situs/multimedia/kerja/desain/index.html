@@ -35,8 +35,12 @@ button.tepi{background:none;color:var(--tinta);border-color:var(--tinta)}
 #baru{margin-bottom:1.25rem}
 #periksa{border:2px solid var(--tinta);background:#fff;padding:1rem 1.2rem;margin-bottom:1.5rem}
 #periksa ul{padding-left:1.2rem;margin-top:.3rem}
-.judul-yt{display:flex;gap:.6rem;margin:.75rem 0 2rem}
-.judul-yt input{margin:0}.judul-yt button{flex:none}
+#teks section{margin-bottom:2rem}
+#teks h2{margin-bottom:.25rem}
+.salin{display:flex;gap:.6rem;align-items:end}
+.salin label{flex:1}.salin button{flex:none;min-width:6.2rem}
+@media(max-width:600px){.salin{flex-wrap:wrap}.salin label{flex-basis:100%}.salin button{width:100%}}
+#thumbnail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.5rem}
 figure{margin:0}figure canvas{display:block;width:100%;height:auto;border:1px solid var(--garis)}
 figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem 0}
 figcaption b{font-weight:600}
@@ -64,6 +68,7 @@ figcaption b{font-weight:600}
     <p class="ket">Kata WITA ditambahkan otomatis. Ruang kosong di bawah story jadwal disediakan untuk stiker link YouTube.</p>
     <label>Pelayan Firman<input name="pelayanPagi" maxlength="80"></label>
     <label>Pelayan Sore, Jika Berbeda<input name="pelayanSore" maxlength="80"></label>
+    <p class="ket">Kalau diisi, thumbnail, judul, dan deskripsi YouTube dibuat dua: pagi dan sore. Siaran sore memakai Jam Sore.</p>
   </fieldset>
   <fieldset><legend>Foto</legend>
     <label>Foto Bawaan<select name="foto"></select></label>
@@ -86,8 +91,7 @@ figcaption b{font-weight:600}
 </form>
 <div>
   <div id="periksa" role="status"></div>
-  <h2>Judul Video YouTube</h2>
-  <div class="judul-yt"><input id="judul" readonly aria-label="Judul video YouTube"><button type="button" id="salin">Salin</button></div>
+  <div id="teks"></div>
   <div id="thumbnail"></div>
   <div id="story"></div>
   <p style="margin-top:1.5rem"><button type="button" id="semua">Unduh Semua</button> <button type="button" class="tepi" id="simpan">Simpan ke Arsip</button></p>
@@ -102,7 +106,7 @@ figcaption b{font-weight:600}
 <script>
 {
   const $ = i => document.getElementById(i), F = $('isi'), KUNCI = 'desain-mingguan';
-  const JENIS = {thumbnail: 'Thumbnail Live', jadwal: 'Story Jadwal', pengumuman: 'Story Pengumuman', agenda: 'Story Agenda'};
+  const JENIS = {thumbnail: 'Thumbnail Live', thumbnailSore: 'Thumbnail Live', jadwal: 'Story Jadwal', pengumuman: 'Story Pengumuman', agenda: 'Story Agenda'};
   const perlu = {pengumuman: 'umumJudul', agenda: 'agenda'};
   let d = {...ISIAN}, foto, fotoSendiri = null, fotoBerkas = null, kotor = false;
   const KET_FOTO = $('ket-foto').textContent;
@@ -112,27 +116,49 @@ figcaption b{font-weight:600}
   pilihan(F.masa, DESAIN.masa); pilihan(F.foto, Object.keys(ASET.foto));
   const keForm = () => { for (const e of F.elements) if (e.name) e.value = d[e.name] ?? ''; };
 
-  const kanvas = {};
+  // Thumbnail pertama dan kedua mengikuti siaran pertama dan kedua
+  const URUT = {thumbnail: 0, thumbnailSore: 1};
+  const siaran = r => DESAIN.sesi(d)[URUT[r]], sebut = r => [JENIS[r], r in URUT && siaran(r)?.nama].filter(Boolean).join(' ');
+
+  // Judul dan deskripsi siap salin, satu kelompok per siaran
+  const teks = [0, 1].map(n => {
+    const s = document.createElement('section'), h = document.createElement('h2'); s.append(h);
+    const kotak = (jenis, nama, baris) => {
+      const w = document.createElement('div'), l = document.createElement('label'), i = document.createElement(jenis), b = document.createElement('button');
+      w.className = 'salin'; i.readOnly = true; if (baris) i.rows = baris; b.type = 'button'; b.textContent = 'Salin'; b.setAttribute('aria-label', 'Salin ' + nama.toLowerCase());
+      b.onclick = async () => {
+        let ok = true; try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); ok = document.execCommand('copy'); }
+        b.textContent = ok ? 'Tersalin' : 'Gagal'; setTimeout(() => b.textContent = 'Salin', 1500);
+      };
+      l.append(nama, i); w.append(l, b); s.append(w); return i;
+    };
+    const isi = {s, h, judul: kotak('input', 'Judul Video'), deskripsi: kotak('textarea', 'Deskripsi Video', 14)};
+    $('teks').append(s); return isi;
+  });
+
+  const kanvas = {}, judulGambar = {};
   for (const [r, nama] of Object.entries(JENIS)) {
     const f = document.createElement('figure'), c = document.createElement('figcaption'), b = document.createElement('b'), t = document.createElement('button');
     kanvas[r] = document.createElement('canvas'); kanvas[r].setAttribute('role', 'img'); kanvas[r].setAttribute('aria-label', 'Pratinjau ' + nama);
-    b.textContent = nama; t.type = 'button'; t.className = 'tepi'; t.textContent = 'Unduh'; t.onclick = () => unduh(r);
-    c.append(b, t); f.append(kanvas[r], c); $(r === 'thumbnail' ? 'thumbnail' : 'story').append(f);
+    judulGambar[r] = b; t.type = 'button'; t.className = 'tepi'; t.textContent = 'Unduh'; t.onclick = () => unduh(r);
+    c.append(b, t); f.append(kanvas[r], c); $(r in URUT ? 'thumbnail' : 'story').append(f);
   }
-  const ada = r => !perlu[r] || String(d[perlu[r]]).trim();
+  const ada = r => r in URUT ? !!siaran(r) : !perlu[r] || String(d[perlu[r]]).trim();
 
   function unduh(r) {
     return new Promise(ok => kanvas[r].toBlob(b => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(b);
-      a.download = `${d.tgl} ${JENIS[r]}.${r === 'thumbnail' ? 'jpg' : 'png'}`; a.click();
+      a.download = `${d.tgl} ${sebut(r)}.${r in URUT ? 'jpg' : 'png'}`; a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); ok(); }, 500);
-    }, r === 'thumbnail' ? 'image/jpeg' : 'image/png', .93));
+    }, r in URUT ? 'image/jpeg' : 'image/png', .93));
   }
 
   function periksa() {
     const m = [], jam = /^([01]\d|2[0-3])\.[0-5]\d$/;
     for (const [k, n] of [['nama','Nama minggu'],['tema','Tema'],['ayat','Bacaan Alkitab'],['pelayanPagi','Pelayan firman']]) if (!String(d[k]).trim()) m.push(n + ' masih kosong.');
     for (const [k, n] of [['jamLive','Jam live'],['jamPagi','Jam pagi'],['jamSore','Jam sore']]) if (d[k] ? !jam.test(d[k]) : k === 'jamLive') m.push(n + ' ditulis seperti 07.00.');
+    if (DESAIN.sesi(d).length > 1 && !d.jamSore) m.push('Jam sore masih kosong, padahal ada pelayan sore.');
+    if (DESAIN.sesi(d).some(s => DESAIN.youtube(d, s).judul.length > 100)) m.push('Judul YouTube lebih dari 100 huruf. Singkatkan nama minggu, karena YouTube akan menolaknya.');
     if (d.tema.trim().split(/\s+/).length > 9) m.push('Tema lebih dari 9 kata, tulisannya mengecil di thumbnail.');
     if (d.agenda.split('\n').filter(s => s.trim()).length > 4) m.push('Agenda lebih dari 4 baris, sisanya tidak tampil.');
     const k = window.KALENDER.find(x => x.tgl === d.tgl);
@@ -179,8 +205,11 @@ figcaption b{font-weight:600}
     const n = ++antre;
     const f = fotoSendiri || await DESAIN.muat(ASET.foto[d.foto] || Object.values(ASET.foto)[0]);
     if (n !== antre) return;
-    for (const r in JENIS) { kanvas[r].parentElement.hidden = !ada(r); if (ada(r)) await DESAIN.gambar(r, kanvas[r], d, f); if (n !== antre) return; }
-    $('judul').value = `🔴LIVE! ${DESAIN.kebaktian(d.nama)} | ${DESAIN.tanggal(d.tgl).teks} | ${d.jamLive} WITA`.toUpperCase();
+    for (const r in JENIS) { kanvas[r].parentElement.hidden = !ada(r); judulGambar[r].textContent = sebut(r); if (ada(r)) await DESAIN.gambar(r in URUT ? 'thumbnail' : r, kanvas[r], d, f, siaran(r)); if (n !== antre) return; }
+    teks.forEach((k, n) => {
+      const s = DESAIN.sesi(d)[n]; k.s.hidden = !s; if (!s) return;
+      const y = DESAIN.youtube(d, s); k.h.textContent = ['Teks YouTube', s.nama].filter(Boolean).join(' '); k.judul.value = y.judul; k.deskripsi.value = y.deskripsi;
+    });
     periksa(); $('ke-arsip').href = '../arsip/index.html?tgl=' + d.tgl;
     if (kotor) { kotor = false; catat(); }
   }
@@ -211,7 +240,6 @@ figcaption b{font-weight:600}
     if (!await dariArsip(k.tgl)) kosong(k.tgl);
     keForm(); simpan(); gambar();
   };
-  $('salin').onclick = async () => { $('judul').select(); try { await navigator.clipboard.writeText($('judul').value); } catch (e) { document.execCommand('copy'); } $('salin').textContent = 'Tersalin'; setTimeout(() => $('salin').textContent = 'Salin', 1500); };
   $('semua').onclick = async () => { catat(); for (const r in JENIS) if (ada(r)) await unduh(r); };
   addEventListener('pagehide', tulis);
   // Pembukaan: ?tgl= dari Ruang Kerja atau arsip. Tanpa itu, lanjutkan isian terakhir.

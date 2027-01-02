@@ -24,6 +24,11 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Nama minggu mengikuti Sinode ("Minggu ke-2 Paskah", "Minggu Biasa"). Ruang Kerja masih memakai "sesudah Paskah" dan "sesudah Pentakosta"; samakan setelah pendeta memutuskan.
 - Isinya khusus 2027. Untuk 2028 tanggalnya harus dibuat ulang.
 
+**Pembuat Desain: Dua Siaran dan Deskripsi YouTube** (sudah di kode, belum diunggah ke Cloudflare)
+- Kalau Pelayan Sore diisi dan berbeda dari pagi, keluar dua thumbnail, dua judul, dan dua deskripsi. Siaran pagi memakai Jam Live, sore memakai Jam Sore. Story jadwal ikut menyebut dua jam siaran.
+- Deskripsi siap salin mengikuti susunan siaran jemaat sebelumnya. Susunannya ada di `youtube` dalam `desain/gambar.js`.
+- Tema dan bacaan masih satu untuk pagi dan sore. Arsip baru punya satu kolom link YouTube.
+
 **Berita Dukacita**
 - Bagian sendiri di beranda (`#dukacita` di `situs/index.html`), di atas Kebaktian. Satu `div.rubrik` per berita, terbaru paling atas. `data-sampai` adalah hari terakhir tampil, tiga hari sesudah penguburan. Kalau tidak ada berita, bagiannya hilang sendiri.
 - Kalau jadwal berubah: ganti di beranda beserta jam "Diperbarui", dan di halaman warta pekan itu kalau juga dimuat, lalu cetak ulang PDF.

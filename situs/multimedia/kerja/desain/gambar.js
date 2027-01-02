@@ -27,6 +27,25 @@
   const tanggal = t => { const [a,b,c] = t.split('-').map(Number); return {hari: HARI[new Date(a,b-1,c).getDay()], teks: `${c} ${BULAN[b-1]} ${a}`}; };
   const kebaktian = n => /^(Minggu|Hari Raya|Malam|Jumat|Syukur|Kenaikan|Natal|Tahun)/.test(n) ? 'Kebaktian ' + n : n;
 
+  // Siaran pada tanggal itu. Pelayan sore yang berbeda berarti dua siaran, masing-masing dengan thumbnail, judul, dan deskripsi sendiri
+  const sesi = d => {
+    const pagi = String(d.pelayanPagi || '').trim(), sore = String(d.pelayanSore || '').trim();
+    return sore && sore !== pagi ? [{nama: 'Pagi', jam: d.jamLive, pelayan: pagi}, {nama: 'Sore', jam: d.jamSore, pelayan: sore}] : [{nama: '', jam: d.jamLive, pelayan: pagi}];
+  };
+  // Judul dan deskripsi YouTube. Susunannya mengikuti siaran jemaat sebelumnya. YouTube menolak tanda < dan >
+  const youtube = (d, s) => {
+    const t = tanggal(d.tgl), jam = s.jam ? `${s.jam} WITA` : '', rapi = x => String(x || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    const isi = [['Tema', d.tema], ['Pembacaan Firman', d.ayat], ['Pelayan Firman', s.pelayan]].map(([n, x]) => [n, rapi(x)]).filter(x => x[1]).map(x => x.join(': '));
+    return {
+      judul: ['🔴LIVE! ' + rapi(kebaktian(d.nama)), t.teks, jam].filter(Boolean).join(' | ').toUpperCase(),
+      deskripsi: [
+        [rapi(kebaktian(d.nama)).toUpperCase(), 'GMIT TALITAKUMI PASIR PANJANG'], [[`${t.hari}, ${t.teks}`, jam].filter(Boolean).join(', ')], isi,
+        ['Liturgi: https://gmittalitakumi.org/liturgi/', 'Warta Jemaat: https://gmittalitakumi.org/warta/'],
+        ['Website: https://gmittalitakumi.org', 'Instagram: https://www.instagram.com/gmittalitakumikupang/']
+      ].filter(b => b.length).map(b => b.join('\n')).join('\n\n')
+    };
+  };
+
   const muat = src => new Promise((ok, gagal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = gagal; i.src = src; });
   let siapAset;
   const siap = () => siapAset ||= (async () => {
@@ -87,14 +106,14 @@
 
   const RAGAM = {
     // Kanan bawah hanya gambar: YouTube menutupnya dengan label durasi
-    thumbnail(k, d, f, logo) {
+    thumbnail(k, d, f, logo, s) {
       const w = WARNA[d.masa] || GADING, p = pena(k, 1280, 720, 1.5, 24, w), t = tanggal(d.tgl), x = 72, R = 1280 / PHI ** 2 / 2, l = 1280 - 72 - 2 * R - 48 - x;
       p.lengkung(f, 1280 - 72 - R, 64, R, 26, d);
       p.kepala(logo, x, 64, 64);
       // Blok bawah menempel ke margin bawah, blok tema di tengah ruang yang tersisa
-      const info = [[kebaktian(d.nama), {l, baris: 1}], [`${t.teks}, ${d.jamLive} WITA`, {l, baris: 1, tebal: 600}], [d.pelayanPagi, {l, baris: 1}]].map(i => p.susun(...i));
+      const info = [[kebaktian(d.nama), {l, baris: 1}], [t.teks + (s.jam ? `, ${s.jam} WITA` : ''), {l, baris: 1, tebal: 600}], [s.pelayan, {l, baris: 1}]].map(i => p.susun(...i));
       let y = 720 - 64 - info.reduce((a, s) => a + s.tinggi, 0); const atasInfo = y;
-      for (const s of info) { s.gambar(x, y); y += s.tinggi; }
+      for (const i of info) { i.gambar(x, y); y += i.tinggi; }
       const tema = p.susun(d.tema, {l, u: p.U.besar, baris: 3, tebal: 600, jarak: 1.12}), ayat = p.susun(d.ayat, {l, baris: 1, tebal: 600, warna: w[2]});
       const tt = tema.tinggi + 16 + ayat.tinggi, a = Math.round((128 + (atasInfo - 128 - tt) / 2) / 8) * 8;
       tema.gambar(x, a); ayat.gambar(x, a + tema.tinggi + 16);
@@ -106,14 +125,15 @@
       y = p.tulis(d.tema, X, y, {l, u: p.U.besar, baris: 3, tebal: 600, jarak: 1.12});
       y = p.tulis(d.ayat, X, y + 16, {...tebal, warna: w[2]}) + 56;
       y = p.tulis(kebaktian(d.nama), X, y, biasa);
-      if (d.pelayanSore && d.pelayanSore !== d.pelayanPagi) {
+      const siaran = sesi(d);
+      if (siaran.length > 1) {
         y = p.tulis(`${t.hari}, ${t.teks}`, X, y, tebal);
         for (const [j, n] of [[d.jamPagi, d.pelayanPagi], [d.jamSore, d.pelayanSore]]) if (j) y = p.tulis(`${j} WITA, ${n}`, X, y, biasa);
       } else {
         y = p.tulis(`${t.teks}, ${[d.jamPagi, d.jamSore].filter(Boolean).join(' dan ')} WITA`, X, y, tebal);
         y = p.tulis(d.pelayanPagi, X, y, biasa);
       }
-      y = p.tulis(`Siaran langsung di YouTube, ${d.jamLive} WITA`, X, y + 40, {...tebal, warna: w[2]});
+      y = p.tulis(`Siaran langsung di YouTube, ${siaran.map(s => s.jam).filter(Boolean).join(' dan ')} WITA`, X, y + 40, {...tebal, warna: w[2]});
       p.busur(f, y + 16 + STIKER - 24, d);
     },
     pengumuman(k, d, f, logo) {
@@ -139,7 +159,7 @@
     }
   };
   window.DESAIN = {
-    masa: Object.keys(WARNA), muat, tanggal, kebaktian,
-    async gambar(ragam, kanvas, d, foto) { RAGAM[ragam](kanvas, d, foto, await siap()); }
+    masa: Object.keys(WARNA), muat, tanggal, kebaktian, sesi, youtube,
+    async gambar(ragam, kanvas, d, foto, siaran = sesi(d)[0]) { RAGAM[ragam](kanvas, d, foto, await siap(), siaran); }
   };
 }
