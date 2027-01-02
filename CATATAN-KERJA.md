@@ -6,6 +6,8 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 
 **Kepala halaman dan teks pembuka** (dirapikan 2 Januari 2027, Mac): nama jemaat selalu tiga baris, teks pembuka beranda lebih ringkas di HP. Daftar "Ikut Membantu Pelayanan" dihapus dari artikel sejarah. Keduanya sudah tayang 2 Januari 2027.
 
+Kotak hijau versi ringkas tayang 2 Januari 2027 malam.
+
 **Sedang dikerjakan: Warta**
 - Halaman warta pertama, daftar warta (`situs/warta/`), PDF, dan bagian Warta di beranda sudah jadi di Mac. Sudah diunggah dan tayang di gmittalitakumi.org sejak 2 Januari 2027, sekitar 15.55 WITA.
 - Pola tiap pekan: `situs/warta/TAHUN-BULAN-TANGGAL/`, lalu tambahkan satu baris paling atas di `situs/warta/index.html` dan ganti Warta Terbaru di beranda.
