@@ -58,6 +58,28 @@
 
 <div class="wadah">
 
+<!-- Berita Dukacita. Satu <div class="rubrik" data-sampai="..."> untuk satu berita, yang terbaru paling atas.
+     data-sampai: hari terakhir tampil (tiga hari sesudah penguburan). Lewat dari itu berita tidak tampil lagi,
+     dan kalau tidak ada berita, seluruh bagian ini hilang. Jangan memuat nomor HP, alamat rumah duka, atau tanggal lahir. -->
+<section class="bagian" id="dukacita">
+  <div class="judul"><h2 class="besar">Berita Dukacita</h2><p>Majelis dan Jemaat Talitakumi Pasir Panjang turut berdukacita. Mari kita doakan keluarga yang ditinggalkan.</p></div>
+  <div class="rubrik" data-sampai="2027-01-06">
+    <div><h3 class="sub">Bapak Chornelis Welem Kolimon</h3><p>Jemaat Rayon V, 72 tahun</p></div>
+    <div>
+      <div class="baris"><span class="kiri">Meninggal</span><div><h4>Jumat, 1 Januari 2027</h4><span class="kecil">Kupang</span></div></div>
+      <div class="baris"><span class="kiri">Penguburan</span><div><h4>Minggu, 3 Januari 2027, <span class="utuh">10.00 <small class="wita">WITA</small></span></h4><span class="kecil">Pasir Panjang, dilayani oleh Pdt. Sally Bullan</span></div></div>
+      <p class="kecil" style="margin-top:1rem">Diperbarui 2 Januari 2027, <span class="utuh">15.52 <small class="wita">WITA</small></span></p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var s=document.getElementById('dukacita');
+  s.querySelectorAll('[data-sampai]').forEach(function(b){if(Date.now()>new Date(b.dataset.sampai+'T23:59:59+08:00')) b.remove()});
+  if(!s.querySelector('[data-sampai]')) s.remove();
+})();
+</script>
+
 <section class="bagian" id="ibadah">
   <div class="judul"><h2 class="besar">Kebaktian dan Kegiatan</h2><p>Waktu dan tempat kita berkumpul, dari hari Minggu sampai hari raya.</p></div>
   <div class="rubrik">
@@ -99,8 +121,16 @@
   </div>
 </section>
 
-<section class="bagian menyusul" id="warta">
-  <div class="rubrik"><div><h2>Warta Jemaat</h2></div><div><p>Kabar jemaat dan jadwal pelayanan untuk satu pekan ke depan.</p><p class="kecil">Belum ada yang dimuat. Nanti bisa diunduh di sini setiap akhir pekan.</p></div></div>
+<section class="bagian" id="warta">
+  <div class="judul"><h2 class="besar">Warta Jemaat</h2><p>Kabar jemaat dan jadwal pelayanan untuk satu pekan ke depan.</p></div>
+  <div class="rubrik">
+    <div><h3 class="sub">Warta Terbaru</h3><p>Minggu, 3 Januari 2027</p></div>
+    <div class="karya">
+      <h3><a href="warta/2027-01-03/">Hidup Manusia dalam Tangan Tuhan</a></h3>
+      <p class="kecil">Kantor gereja libur 5–8 Januari, jadwal kebaktian Januari, dan petugas pelayanan.</p>
+      <div class="aksi"><a class="tombol" href="warta/2027-01-03/">Baca Warta</a><a href="warta/">Semua Warta</a></div>
+    </div>
+  </div>
 </section>
 
 <section class="bagian menyusul" id="renungan">

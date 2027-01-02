@@ -2,7 +2,21 @@
 
 Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pekerjaan bisa dilanjutkan dari komputer mana pun. Berkas ini publik: jangan tulis isi warta, nama orang sakit, nomor HP, atau catatan pribadi.
 
-## Posisi Terakhir: 2 Januari 2027, PC Windows
+## Posisi Terakhir: 2 Januari 2027, Mac
+
+**Sedang dikerjakan: Warta**
+- Halaman warta pertama, daftar warta (`situs/warta/`), PDF, dan bagian Warta di beranda sudah jadi di Mac. Belum diunggah atau ditayangkan.
+- Pola tiap pekan: `situs/warta/TAHUN-BULAN-TANGGAL/`, lalu tambahkan satu baris paling atas di `situs/warta/index.html` dan ganti Warta Terbaru di beranda.
+- Mesin pencari: halaman warta memakai `noindex` dan PDF ditutup di `robots.txt`. Keduanya tetap dipasang walaupun situs nanti dibuka untuk Google.
+- Keputusan Ryan: versi web disaring, dokumen asli tetap lengkap dan tidak diunggah. Tidak dimuat di web: nama orang sakit, nama ulang tahun, nomor HP, alamat pastori, lirik lengkap, dan artikel salinan Wikipedia. Nama petugas tetap dimuat. Daftar periksa disimpan di `hasil/warta/`, tidak ikut ke GitHub.
+
+**Berita Dukacita**
+- Bagian sendiri di beranda (`#dukacita` di `situs/index.html`), di atas Kebaktian. Satu `div.rubrik` per berita, terbaru paling atas. `data-sampai` adalah hari terakhir tampil, tiga hari sesudah penguburan. Kalau tidak ada berita, bagiannya hilang sendiri.
+- Kalau jadwal berubah: ganti di beranda beserta jam "Diperbarui", dan di halaman warta pekan itu kalau juga dimuat, lalu cetak ulang PDF.
+- Hanya disembunyikan, belum terhapus: berita lama masih ada di kode sampai dihapus, dan di riwayat GitHub. Keluarga harus setuju sebelum di-commit.
+- Sumber: Sorotan RIP di Instagram jemaat untuk nama, rayon, dan tanggal; sekretariat untuk jadwal penguburan. Tidak dimuat: tanggal lahir, foto tanpa izin, nomor HP, alamat rumah duka.
+
+## Sesi Sebelumnya: 2 Januari 2027, PC Windows
 
 **Selesai**
 - Unduh Semua diuji di Chrome Windows: 4 gambar keluar (1 thumbnail 1920 × 1080, 3 story 1080 × 1920), dengan Tangan Berdoa dan lengkung emas.

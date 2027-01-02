@@ -1,0 +1,43 @@
+/* Halaman warta: dipakai bersama gaya.css */
+.warta h2{border-top:1px solid var(--tinta);padding-top:1.5rem;margin:3rem 0 1rem}
+.warta h3{margin-top:1.5rem}
+.warta .baris{grid-template-columns:7rem 1fr}
+.warta .baris .kecil{display:block}
+.warta .baris .jarak{margin-top:.75rem}
+.warta h1+p:not(.info){margin-top:1rem}
+.warta .penting{background:var(--peach);padding:1.25rem;border-radius:3px;margin-top:1rem}
+.warta .penting h3{margin:0 0 .25rem;font-size:var(--m);font-weight:800;line-height:1.35}
+.warta details{margin:0;border-bottom:1px solid var(--garis)}
+.warta details>:last-child{margin-bottom:1.5rem}
+.petugas{display:grid;gap:.75rem}
+.petugas dt{font-size:var(--s);color:var(--redup)}
+.petugas dd+dt{margin-top:.25rem}
+.petugas dd{margin:-.6rem 0 0}
+@media(min-width:600px){.petugas{grid-template-columns:12rem 1fr;gap:.6rem 1.25rem}.petugas dd{margin:0}.petugas dd+dt{margin:0}}
+.warta summary h3{margin:0}
+.nama{list-style:none;padding:0;margin-top:.5rem}
+.nama li{padding:.2rem 0;break-inside:avoid}
+.hari{margin-top:1.25rem}
+@media(min-width:600px){.nama{columns:2;column-gap:2rem}}
+@media print{
+  .nama{columns:2;column-gap:2rem}.nama li{padding:.05rem 0}
+  .hari{break-inside:avoid;margin-top:.75rem}
+  @page{size:A5;margin:13mm 12mm}
+  html{font-size:10.5px}
+  body{background:#fff}
+  .draf,header,.aksi,.baca-juga,.layar,footer{display:none!important}
+  .artikel{max-width:none;padding:0}
+  .warta h2{margin:1.5rem 0 .75rem;padding-top:1rem;break-after:avoid}
+  .warta h3,.warta summary{break-after:avoid}
+  .baris,.penting,.petugas dd{break-inside:avoid}
+  summary{min-height:0;padding:.75rem 0 0;color:var(--tinta)}
+  summary::before{content:none!important}
+  .lipat{border-bottom:1px solid var(--garis);padding:.75rem 0 1rem}
+  .lipat>h3{margin:0 0 .75rem}
+  .lipat:has(.petugas){break-inside:avoid}
+  .penting{border:1px solid var(--garis);background:none}
+  .petugas{grid-template-columns:11rem 1fr;gap:.35rem 1rem}.petugas dd,.petugas dd+dt{margin:0}
+  a{color:inherit;text-decoration:none}
+  .cetak{display:flex!important}
+}
+.cetak{display:none;align-items:center;gap:.75rem;font-weight:800;border-bottom:2px solid var(--tinta);padding-bottom:.75rem;margin-bottom:1.5rem}
