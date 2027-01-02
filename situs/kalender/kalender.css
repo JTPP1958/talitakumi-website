@@ -3,7 +3,7 @@
 .kalender section{border-top:1px solid var(--tinta);padding:1.5rem 0 2rem;scroll-margin-top:5rem}
 .kini+section{margin-top:2.5rem}
 .masa{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1.25rem}
-.kalender img[src*="lambang"]{width:100%;height:auto;border-radius:3px;outline:1px solid var(--garis);outline-offset:-1px}
+.kalender img[src*="lambang"]{width:100%;height:auto}
 .isi{grid-column:1/-1}
 .kalender h2{margin:0;font-size:var(--l)}
 .kalender h2+.kecil{color:var(--redup);margin:.25rem 0 .75rem}
