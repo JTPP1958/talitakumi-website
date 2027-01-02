@@ -17,7 +17,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Cetak PDF warta: `bash alat/cetak-pdf.sh FOLDER NAMA.pdf` (Mac). Ulangi setiap kali halamannya diubah.
 - Di bawah foto utama homepage ada bilah "Liturgi" dan "Warta" dengan tanggalnya. **Setiap pekan, ganti tautan dan tanggal keduanya** (`.langsung` di `situs/index.html`).
 
-**Kalender Gerejawi** (belum tayang)
+**Kalender Gerejawi** (sudah tayang)
 - Penanda waktu WITA di foto utama homepage membuka `situs/kalender/`: 11 masa gerejawi 2027 dengan tanggal, makna, warna, dan lambang. Kotak "Hari ini" berganti sendiri.
 - Lambang ada di `situs/kalender/lambang/` (SVG, digambar sendiri mengikuti keterangan Sinode).
 - Sumber: bahan Sinode GMIT 2025 dan 2026. Kalender resmi GMIT, PGI, KWI 2027 belum ditemukan. **Perlu diperiksa pendeta:** Epifani, Kristus Raja, dan Adven (warna dan lambang masih dari peta tim multimedia).
