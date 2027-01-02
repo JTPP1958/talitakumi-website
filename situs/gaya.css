@@ -230,3 +230,12 @@ header{view-transition-name:atas}
 @media(min-width:900px){.jalan{grid-template-columns:repeat(3,1fr)}.jalan a{padding:1.5rem 0}}
 @media(hover:hover){.jalan a:hover strong{text-decoration-thickness:2px}}
 .menyusul .rubrik p.kecil{margin-top:.5rem}
+/* Artikel bercerita: kutipan, daftar bekal, dan foto berpasangan */
+.artikel blockquote{margin:2rem 0;padding-left:1.25rem;border-left:3px solid var(--bata)}
+.artikel blockquote p{font-size:var(--l);line-height:1.35;font-weight:600;letter-spacing:-.02em;text-wrap:pretty}
+.artikel blockquote cite{display:block;margin-top:.75rem;font-style:normal;font-size:var(--s);color:var(--redup)}
+.artikel .bekal{margin:1.5rem 0;padding-left:1.5rem}
+.artikel .bekal li{padding-left:.35rem;margin-top:1rem}
+.artikel .bekal li::marker{color:var(--bata);font-weight:800}
+.artikel .pasang .album{margin:0}
+@media(max-width:599px){.artikel .pasang .album{grid-template-columns:1fr}}
