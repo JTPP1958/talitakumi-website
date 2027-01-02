@@ -37,7 +37,7 @@
   @page{size:A5;margin:13mm 12mm}
   html{font-size:10.5px}
   body{background:#fff}
-  .draf,header,.aksi,.baca-juga,.layar,footer{display:none!important}
+  header,.aksi,.baca-juga,.layar,footer{display:none!important}
   .artikel{max-width:none;padding:0}
   .warta h2{margin:1.5rem 0 .75rem;padding-top:1rem;break-after:avoid}
   .warta h3,.warta summary{break-after:avoid}

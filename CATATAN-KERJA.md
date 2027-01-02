@@ -11,6 +11,8 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Mesin pencari: halaman warta memakai `noindex` dan PDF ditutup di `robots.txt`. Keduanya tetap dipasang walaupun situs nanti dibuka untuk Google.
 - Keputusan Ryan: versi web disaring, dokumen asli tetap lengkap dan tidak diunggah. Tidak dimuat di web: nama orang sakit, nama ulang tahun, nomor HP, alamat pastori, lirik lengkap, dan artikel salinan Wikipedia. Nama petugas tetap dimuat. Daftar periksa disimpan di `hasil/warta/`, tidak ikut ke GitHub.
 
+**Tulisan "Situs ini masih disiapkan"** dihapus dari semua halaman (keputusan Ryan, 2 Januari 2027). Belum ditayangkan. `noindex` tetap terpasang.
+
 **Liturgi**
 - Terpisah dari Warta: bagian `#liturgi` di beranda, daftar di `situs/liturgi/index.html`, halaman per tanggal di `situs/liturgi/TAHUN-BULAN-TANGGAL/`. Urutan nyanyian hanya di Liturgi, warta cukup menautkan. Ditayangkan 2 Januari 2027.
 - Lirik lagu dimuat lengkap dari file sekretariat (keputusan Ryan, 2 Januari 2027). Izin penerbit lagu belum dipastikan.
@@ -34,6 +36,7 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Tiga gambar 1080 × 1920 di `hasil/story-website/` (tidak ikut ke GitHub). Buat ulang di Mac: `python3 alat/story-website/buat.py`.
 - Satu cerita: rumah pertama 6 × 4 meter tahun 1954, rumah yang muat di genggaman, pintunya terbuka. Faktanya dari artikel sejarah jemaat.
 - Layar HP di story 2 adalah beranda sebenarnya, lengkap dengan tanggal dan jam. Buat ulang pada hari story diunggah.
+- Tangan di story 2 dibuat dengan AI (`alat/story-website/tangan.png`), bukan foto orang sungguhan. Logo dan teks rata tengah (permintaan Ryan, 2 Januari 2027).
 - Story 3 menyisakan ruang di bawah alamat untuk stiker tautan.
 - Belum dipastikan: boleh tidaknya website diumumkan sebelum Sidang Majelis Februari 2027.
 
