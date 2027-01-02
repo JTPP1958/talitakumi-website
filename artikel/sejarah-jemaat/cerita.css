@@ -6,8 +6,10 @@
 .kisah p+p{margin-top:1.25rem}
 .kisah figcaption{color:var(--samar);max-width:48ch}
 .kisah img{display:block;width:100%;height:auto}
-.kisah h2{font-size:var(--xl);line-height:1.08;margin-bottom:1.5rem}
+.kisah h2{font-size:2rem;line-height:1.08;margin-bottom:1.5rem}
 .kisah .tahun{display:block;font-size:var(--d);font-weight:600;letter-spacing:0;color:#F0A98F;margin-bottom:.75rem}
+@media(min-width:900px){.kisah h2{font-size:var(--xl)}}
+.kisah h3{font-size:var(--m);line-height:1.35;margin:2.5rem 0 1rem}
 .pembuka-kisah{position:relative;display:flex;align-items:flex-end;min-height:92vh;min-height:92svh;overflow:hidden}
 .pembuka-kisah>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:52% 40%}
 .pembuka-kisah::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#241612 4%,#241612CC 34%,#24161200 75%)}
