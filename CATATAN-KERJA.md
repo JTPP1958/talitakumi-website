@@ -50,6 +50,11 @@ Dibaca di awal dan diperbarui di akhir setiap sesi, di Mac maupun PC, supaya pek
 - Hanya disembunyikan, belum terhapus: berita lama masih ada di kode sampai dihapus, dan di riwayat GitHub. Keluarga harus setuju sebelum di-commit.
 - Sumber: Sorotan RIP di Instagram jemaat untuk nama, rayon, dan tanggal; sekretariat untuk jadwal penguburan. Tidak dimuat: tanggal lahir, foto tanpa izin, nomor HP, alamat rumah duka.
 
+**Foto lama gereja dan dokumen GMIT** (dicari di PC Windows, 2 Januari 2027)
+- Lima dokumen GMIT sudah diunggah ke Google Drive: MULTIMEDIA TALITAKUMI 2027, folder "05 Arsip Sejarah dan Dokumen GMIT".
+- Foto lama gereja belum ketemu di PC Windows. Yang belum diperiksa: sebagian besar foto kamera berukuran besar, isi video, dan gambar di folder foto Google Drive.
+- Berikutnya: colok hard disk WD_BLACK (belum dicolok), lalu cari di sana. Perlihatkan dulu ke Ryan sebelum diunggah. Jangan klik "Format disk" kalau Windows menawarkannya.
+
 ## Sesi Sebelumnya: 2 Januari 2027, PC Windows
 
 **Selesai**
