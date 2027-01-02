@@ -82,13 +82,6 @@ figcaption b{font-weight:600}
     <label>Daftar, Paling Banyak 4 Baris<textarea name="agenda" rows="6"></textarea></label>
     <p class="ket">Satu baris satu acara: tanggal | nama acara | jam dan keterangan. Tanda titik koma memulai baris baru.</p>
   </fieldset>
-  <fieldset><legend>Story Dukacita</legend>
-    <p class="ket">Kosongkan kalau tidak ada. Pastikan keluarga sudah setuju sebelum diunggah.</p>
-    <label>Nama<input name="dukaNama" maxlength="80"></label>
-    <label>Rayon dan Usia<input name="dukaKet" maxlength="90"></label>
-    <label>Waktu Meninggal<input name="dukaWafat" maxlength="90"></label>
-    <label>Kebaktian Penguburan<textarea name="dukaLayanan" rows="3" maxlength="200"></textarea></label>
-  </fieldset>
 </form>
 <div>
   <div id="periksa" role="status"></div>
@@ -106,8 +99,8 @@ figcaption b{font-weight:600}
 <script>
 {
   const $ = i => document.getElementById(i), F = $('isi'), KUNCI = 'desain-mingguan';
-  const JENIS = {thumbnail: 'Thumbnail Live', jadwal: 'Story Jadwal', pengumuman: 'Story Pengumuman', agenda: 'Story Agenda', duka: 'Story Dukacita'};
-  const perlu = {pengumuman: 'umumJudul', agenda: 'agenda', duka: 'dukaNama'};
+  const JENIS = {thumbnail: 'Thumbnail Live', jadwal: 'Story Jadwal', pengumuman: 'Story Pengumuman', agenda: 'Story Agenda'};
+  const perlu = {pengumuman: 'umumJudul', agenda: 'agenda'};
   let d = {...ISIAN}, foto, fotoSendiri = null;
   try { const s = JSON.parse(localStorage.getItem(KUNCI)); if (s && s.tgl >= ISIAN.tgl) d = {...d, ...s}; } catch (e) {}
   if (!ASET.foto[d.foto]) for (const k of ['foto','zoom','geserX','geserY']) d[k] = ISIAN[k];
@@ -175,7 +168,7 @@ figcaption b{font-weight:600}
     if (!confirm('Kosongkan isian dan lanjut ke kebaktian berikutnya?')) return;
     const k = window.KALENDER.find(x => x.tgl > d.tgl);
     if (k) d.tgl = k.tgl; dariPeta();
-    for (const x of ['tema','ayat','pelayanPagi','pelayanSore','umumJudul','umumBesar','umumIsi','agenda','dukaNama','dukaKet','dukaWafat','dukaLayanan']) d[x] = '';
+    for (const x of ['tema','ayat','pelayanPagi','pelayanSore','umumJudul','umumBesar','umumIsi','agenda']) d[x] = '';
     d.jamLive = d.jamPagi = '07.00'; d.jamSore = '17.00';
     keForm(); simpan(); gambar();
   };
