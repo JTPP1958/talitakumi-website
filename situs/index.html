@@ -14,13 +14,13 @@
 <meta property="og:url" content="https://gmittalitakumi.org/">
 <meta property="og:site_name" content="GMIT Jemaat Talitakumi Pasir Panjang">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="gaya.css?v=3">
+<link rel="stylesheet" href="gaya.css?v=4">
 </head>
 <body>
 <div class="draf"><div class="wadah">Situs ini masih disiapkan. Sebagian isi menyusul.</div></div>
 <header><div class="wadah">
   <div class="atas">
-    <a class="merek" href="#beranda"><img src="logo.png" alt="Logo Jemaat Talitakumi Pasir Panjang" width="36" height="48"><div><span>GEREJA MASEHI INJILI DI TIMOR</span>JEMAAT TALITAKUMI PASIR PANJANG</div></a>
+    <a class="merek" href="#beranda"><img src="logo.png" alt="Logo Jemaat Talitakumi Pasir Panjang" width="36" height="48"><div><span>GEREJA MASEHI INJILI DI TIMOR</span>JEMAAT TALITAKUMI <span class="baris-dua">PASIR PANJANG</span></div></a>
     <button id="tombol-menu" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
   <nav id="menu">
@@ -158,15 +158,23 @@
       <div class="aksi-baris"><span class="nilai">Pdt. Ellen Theodora Bailaen-Manafe, S.Si.Teol.</span><span class="kecil">Wakil Ketua Majelis Jemaat</span></div>
     </div>
   </div>
-  <div class="rubrik">
-    <div><h3 class="sub">Sejarah</h3></div>
-    <div class="sejarah">
-      <figure><img class="foto" src="foto/gedung.webp" width="1200" height="800" loading="lazy" alt="Bagian dalam gedung gereja Talitakumi dilihat dari pintu masuk"></figure>
-      <div class="baris"><span class="kiri">20 Juni 1958</span><div><h4>Hari Lahir Jemaat</h4></div></div>
-      <div class="baris"><span class="kiri">1 Juni 1963</span><div><h4>Menjadi Jemaat Mandiri</h4></div></div>
-      <div class="baris"><span class="kiri">25 Juni 2006</span><div><h4>Rumah Kebaktian Sekarang Ditahbiskan</h4></div></div>
-      <div class="aksi"><a class="tombol" href="artikel/sejarah-jemaat/">Baca Cerita Sejarahnya</a></div>
-    </div>
+  <div class="kilas" id="kilas">
+    <h3 class="sub">Sejarah</h3>
+    <ol class="babak-kilas">
+      <li class="pilih">
+        <button type="button">1958</button>
+        <figure><img src="foto/rumah-1958.svg" width="600" height="400" loading="lazy" alt="Gambar muka gereja lama berdinding putih dengan pintu lengkung"><figcaption><strong>Hari Lahir Jemaat</strong><span>20 Juni 1958</span><small>Rumah kebaktian kedua, digambar dari foto lama.</small></figcaption></figure>
+      </li>
+      <li>
+        <button type="button">1963</button>
+        <figure><img src="foto/lama-boimau.webp" width="1010" height="650" loading="lazy" alt="Sembilan laki-laki berkemeja dan berdasi berjalan berjajar di jalan"><figcaption><strong>Menjadi Jemaat Mandiri</strong><span>1 Juni 1963</span><small>Anggota Majelis Jemaat pada masa Pdt. R. Y. Boimau.</small></figcaption></figure>
+      </li>
+      <li>
+        <button type="button">2006</button>
+        <figure><img src="foto/gedung.webp" width="1200" height="800" loading="lazy" alt="Bagian dalam gedung gereja Talitakumi dilihat dari pintu masuk"><figcaption><strong>Rumah Kebaktian Sekarang Ditahbiskan</strong><span>25 Juni 2006</span><small>Foto: 31 Desember 2026.</small></figcaption></figure>
+      </li>
+    </ol>
+    <a class="pintu" href="artikel/sejarah-jemaat/"><span>Baca Cerita Sejarahnya<b>Enam Kali Empat Meter</b></span><svg viewBox="0 0 48 24" width="48" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12h45M36 2l10 10-10 10"/></svg></a>
   </div>
 </section>
 
@@ -218,6 +226,21 @@ if('IntersectionObserver' in window){
   var lihat=new IntersectionObserver(function(d){d.forEach(function(x){if(x.isIntersecting){x.target.classList.add('tampil');lihat.unobserve(x.target)}})});
   document.querySelectorAll('.rubrik').forEach(function(el){el.classList.add('muncul');lihat.observe(el)});
 }
+// Kilas sejarah: pencet tahun untuk mengganti gambar. Berputar sendiri satu kali saat pertama terlihat, lalu diam.
+(function(){
+  var k=document.getElementById('kilas'), li=[].slice.call(k.querySelectorAll('li')), jeda=0;
+  function pilih(n){li.forEach(function(x,i){x.classList.toggle('pilih',i===n);x.firstElementChild.setAttribute('aria-pressed',i===n)})}
+  function henti(){clearTimeout(jeda);jeda=-1}
+  k.classList.add('hidup'); pilih(0);
+  li.forEach(function(x,i){x.firstElementChild.addEventListener('click',function(){henti();pilih(i)})});
+  k.addEventListener('focusin',henti); k.addEventListener('pointerdown',henti);
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var o=new IntersectionObserver(function(d){
+    if(!d[0].isIntersecting) return; o.disconnect(); if(jeda===-1) return;
+    jeda=setTimeout(function(){pilih(1);jeda=setTimeout(function(){pilih(2)},2600)},2600);
+  },{threshold:.6});
+  o.observe(k.querySelector('ol'));
+})();
 // Tanggal Minggu berikutnya menurut WITA (UTC+8). Setelah Minggu pukul 12.00, pindah ke minggu depan.
 (function(){
   var w=new Date(Date.now()+8*3600000), h=w.getUTCDay(), maju=h===0?(w.getUTCHours()<12?0:7):7-h;
