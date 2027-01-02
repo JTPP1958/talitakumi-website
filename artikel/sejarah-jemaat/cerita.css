@@ -39,6 +39,7 @@
 .ajakan{padding-top:0!important}
 .ajakan::before{content:"";display:block;border-top:1px solid var(--garis-kisah);margin-bottom:4rem}
 .ajakan .aksi{margin-top:2.25rem}
+.ajakan figure{max-width:36rem;margin:1.75rem 0 2.25rem}
 .kisah p.sumber{margin-top:4rem;font-size:var(--s);color:var(--samar);max-width:60ch}
 /* Rumah tersusun dari tanah ke atap sekali saat terlihat */
 @media(prefers-reduced-motion:no-preference){
