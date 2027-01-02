@@ -63,7 +63,7 @@
       <p class="tema">Hidup Manusia dalam Tangan Tuhan</p>
       <p>Amsal 16:1-9 · <span>Pdt. Ellen Th. Bailaen-Manafe</span></p>
     </div>
-    <span id="jam-detail" hidden>07.00 dan 17.00 WITA ·</span>
+    <span id="jam-detail" hidden>07.00 WITA ·</span>
     <a href="https://www.youtube.com/@MultimediaTalitakumi/streams" target="_blank" rel="noopener">Tonton di YouTube</a>
   </div></div>
   <div class="wadah sambut">
@@ -363,7 +363,7 @@ if('IntersectionObserver' in window){
 })();
 // Tanggal Minggu berikutnya menurut WITA (UTC+8). Setelah Minggu pukul 12.00, pindah ke minggu depan.
 (function(){
-  var w=new Date(Date.now()+8*3600000), h=w.getUTCDay(), maju=h===0?(w.getUTCHours()<19?0:7):7-h;
+  var w=new Date(Date.now()+8*3600000), h=w.getUTCDay(), maju=h===0?(w.getUTCHours()<12?0:7):7-h;
   w.setUTCDate(w.getUTCDate()+maju);
   document.getElementById('minggu-ini').textContent='Minggu, '+w.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   // Hari raya yang jatuh pada hari Minggu: jamnya tidak mengikuti jadwal mingguan. Tambah tanggal di sini tiap tahun.
