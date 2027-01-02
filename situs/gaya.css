@@ -216,3 +216,6 @@ header{view-transition-name:atas}
 @keyframes bangun{from{opacity:0;transform:translateY(.55em) rotate(2.5deg);transform-origin:0 100%}to{transform-origin:0 100%}}
 /* Gambar Sejarah yang menunggu giliran ada di luar bingkai; jangan sampai halaman ikut melebar */
 .kilas{overflow:hidden}
+/* WITA menempel di jamnya */
+.wita{font-size:var(--s);font-weight:600;letter-spacing:0}
+.jam{white-space:nowrap}
