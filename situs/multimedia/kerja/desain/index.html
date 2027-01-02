@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pembuat Thumbnail dan Story</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:PJS;font-weight:400;src:url(../../../fonts/PlusJakartaSans-Regular.ttf)}
+@font-face{font-family:PJS;font-weight:600;src:url(../../../fonts/PlusJakartaSans-SemiBold.ttf)}
+@font-face{font-family:PJS;font-weight:800;src:url(../../../fonts/PlusJakartaSans-ExtraBold.ttf)}
+:root{color-scheme:light;--kertas:#FFF8F0;--tinta:#35241F;--redup:#6E5A53;--bata:#9C4029;--garis:#35241F2E}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--kertas);color:var(--tinta);font:400 16px/1.5 PJS,system-ui,sans-serif}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:1.25rem;font-weight:800}
+.wadah{max-width:1240px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 4rem}
+.atas{border-bottom:2px solid var(--tinta);padding-bottom:1.25rem;margin-bottom:1.5rem}
+.atas p{color:var(--redup);margin-top:.5rem;max-width:62ch}
+a{color:var(--bata)}
+.dua{display:grid;gap:2rem}
+@media(min-width:900px){.dua{grid-template-columns:380px 1fr;gap:3rem;align-items:start}}
+fieldset{border:0;border-top:1px solid var(--tinta);padding:0 0 1.5rem}
+legend{font-weight:800;font-size:1.25rem;padding:1rem 0 .25rem;float:left;width:100%}
+legend+*{clear:both}
+label{display:block;font-weight:600;font-size:.9rem;margin-top:.8rem}
+input,select,textarea{display:block;width:100%;margin-top:.25rem;font:400 1rem PJS,system-ui,sans-serif;color:inherit;background:#fff;border:1px solid #35241F80;border-radius:3px;padding:.6rem .7rem;min-height:46px}
+input[type=range]{padding:0;min-height:36px;accent-color:var(--bata)}
+textarea{resize:vertical}
+.baris{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;align-items:end}
+.ket{font-size:.875rem;color:var(--redup);margin-top:.35rem}
+button{font:600 1rem PJS,system-ui,sans-serif;min-height:46px;padding:0 1.1rem;border-radius:3px;border:1px solid var(--bata);background:var(--bata);color:#fff;cursor:pointer}
+button.tepi{background:none;color:var(--tinta);border-color:var(--tinta)}
+:focus-visible{outline:3px solid var(--bata);outline-offset:2px}
+#baru{margin-bottom:1.25rem}
+#periksa{border:2px solid var(--tinta);background:#fff;padding:1rem 1.2rem;margin-bottom:1.5rem}
+#periksa ul{padding-left:1.2rem;margin-top:.3rem}
+.judul-yt{display:flex;gap:.6rem;margin:.75rem 0 2rem}
+.judul-yt input{margin:0}.judul-yt button{flex:none}
+figure{margin:0}figure canvas{display:block;width:100%;height:auto;border:1px solid var(--garis)}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem 0}
+figcaption b{font-weight:600}
+#story{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1.5rem;margin-top:1.5rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><div class="wadah">
+<div class="atas">
+  <h1>Pembuat Thumbnail dan Story</h1>
+  <p>Isi dari warta, periksa gambarnya, lalu unduh. Isian dan foto hanya diproses di perangkat ini, tidak dikirim ke mana pun. <a href="../index.html">Ruang Kerja Multimedia</a></p>
+</div>
+<div class="dua">
+<form id="isi" autocomplete="off" onsubmit="return false">
+  <button type="button" class="tepi" id="baru">Mulai Minggu Baru</button>
+  <fieldset><legend>Kebaktian</legend>
+    <label>Tanggal<input type="date" name="tgl"></label>
+    <label>Nama Minggu<input name="nama" maxlength="80"></label>
+    <label>Masa Gerejawi (Menentukan Warna)<select name="masa"></select></label>
+    <p class="ket">Nama dan masa terisi dari peta 2027 saat tanggal diganti. Cocokkan dengan warta.</p>
+    <label>Tema<textarea name="tema" rows="2" maxlength="140"></textarea></label>
+    <label>Bacaan Alkitab<input name="ayat" maxlength="60"></label>
+    <div class="baris"><label>Jam Live<input name="jamLive" maxlength="5"></label><label>Jam Pagi<input name="jamPagi" maxlength="5"></label><label>Jam Sore<input name="jamSore" maxlength="5"></label></div>
+    <p class="ket">Kata WITA ditambahkan otomatis.</p>
+    <label>Pelayan Firman<input name="pelayanPagi" maxlength="80"></label>
+    <label>Pelayan Sore, Jika Berbeda<input name="pelayanSore" maxlength="80"></label>
+  </fieldset>
+  <fieldset><legend>Foto</legend>
+    <label>Foto Bawaan<select name="foto"></select></label>
+    <label>Atau Pilih Foto Sendiri<input type="file" id="berkas" accept="image/jpeg,image/png,image/webp"></label>
+    <p class="ket" id="ket-foto">Foto sendiri perlu dipilih ulang kalau halaman ditutup.</p>
+    <label>Perbesar<input type="range" name="zoom" min="1" max="3" step=".05"></label>
+    <label>Geser Kiri Kanan<input type="range" name="geserX" min="0" max="100"></label>
+    <label>Geser Atas Bawah<input type="range" name="geserY" min="0" max="100"></label>
+  </fieldset>
+  <fieldset><legend>Story Pengumuman</legend>
+    <label>Judul<input name="umumJudul" maxlength="70"></label>
+    <label>Tulisan Besar, Misalnya Tanggal<input name="umumBesar" maxlength="50"></label>
+    <label>Keterangan<textarea name="umumIsi" rows="3" maxlength="260"></textarea></label>
+  </fieldset>
+  <fieldset><legend>Story Agenda</legend>
+    <label>Judul<input name="agendaJudul" maxlength="50"></label>
+    <label>Daftar, Paling Banyak 4 Baris<textarea name="agenda" rows="6"></textarea></label>
+    <p class="ket">Satu baris satu acara: tanggal | nama acara | jam dan keterangan</p>
+  </fieldset>
+  <fieldset><legend>Story Dukacita</legend>
+    <p class="ket">Kosongkan kalau tidak ada. Pastikan keluarga sudah setuju sebelum diunggah.</p>
+    <label>Nama<input name="dukaNama" maxlength="80"></label>
+    <label>Rayon dan Usia<input name="dukaKet" maxlength="90"></label>
+    <label>Waktu Meninggal<input name="dukaWafat" maxlength="90"></label>
+    <label>Kebaktian Penguburan<textarea name="dukaLayanan" rows="3" maxlength="200"></textarea></label>
+  </fieldset>
+</form>
+<div>
+  <div id="periksa" role="status"></div>
+  <h2>Judul Video YouTube</h2>
+  <div class="judul-yt"><input id="judul" readonly aria-label="Judul video YouTube"><button type="button" id="salin">Salin</button></div>
+  <div id="thumbnail"></div>
+  <div id="story"></div>
+  <p style="margin-top:1.5rem"><button type="button" id="semua">Unduh Semua</button></p>
+</div>
+</div></div>
+<script src="../data.js"></script>
+<script src="aset.js"></script>
+<script src="isian.js"></script>
+<script src="gambar.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), F = $('isi'), KUNCI = 'desain-mingguan';
+  const JENIS = {thumbnail: 'Thumbnail Live', jadwal: 'Story Jadwal', pengumuman: 'Story Pengumuman', agenda: 'Story Agenda', duka: 'Story Dukacita'};
+  const perlu = {pengumuman: 'umumJudul', agenda: 'agenda', duka: 'dukaNama'};
+  let d = {...ISIAN}, foto, fotoSendiri = null;
+  try { const s = JSON.parse(localStorage.getItem(KUNCI)); if (s && s.tgl >= ISIAN.tgl) d = {...d, ...s}; } catch (e) {}
+  const pilihan = (s, isi) => isi.forEach(t => s.add(new Option(t, t)));
+  pilihan(F.masa, DESAIN.masa); pilihan(F.foto, Object.keys(ASET.foto));
+  const keForm = () => { for (const e of F.elements) if (e.name) e.value = d[e.name] ?? ''; };
+
+  const kanvas = {};
+  for (const [r, nama] of Object.entries(JENIS)) {
+    const f = document.createElement('figure'), c = document.createElement('figcaption'), b = document.createElement('b'), t = document.createElement('button');
+    kanvas[r] = document.createElement('canvas'); kanvas[r].setAttribute('role', 'img'); kanvas[r].setAttribute('aria-label', 'Pratinjau ' + nama);
+    b.textContent = nama; t.type = 'button'; t.className = 'tepi'; t.textContent = 'Unduh'; t.onclick = () => unduh(r);
+    c.append(b, t); f.append(kanvas[r], c); $(r === 'thumbnail' ? 'thumbnail' : 'story').append(f);
+  }
+  const ada = r => !perlu[r] || String(d[perlu[r]]).trim();
+
+  function unduh(r) {
+    return new Promise(ok => kanvas[r].toBlob(b => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+      a.download = `${d.tgl} ${JENIS[r]}.${r === 'thumbnail' ? 'jpg' : 'png'}`; a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); ok(); }, 500);
+    }, r === 'thumbnail' ? 'image/jpeg' : 'image/png', .93));
+  }
+
+  function periksa() {
+    const m = [], jam = /^([01]\d|2[0-3])\.[0-5]\d$/;
+    for (const [k, n] of [['nama','Nama minggu'],['tema','Tema'],['ayat','Bacaan Alkitab'],['pelayanPagi','Pelayan firman']]) if (!String(d[k]).trim()) m.push(n + ' masih kosong.');
+    for (const [k, n] of [['jamLive','Jam live'],['jamPagi','Jam pagi'],['jamSore','Jam sore']]) if (d[k] ? !jam.test(d[k]) : k === 'jamLive') m.push(n + ' ditulis seperti 07.00.');
+    if (d.tema.trim().split(/\s+/).length > 9) m.push('Tema lebih dari 9 kata, tulisannya mengecil di thumbnail.');
+    if (d.agenda.split('\n').filter(s => s.trim()).length > 4) m.push('Agenda lebih dari 4 baris, sisanya tidak tampil.');
+    const k = window.KALENDER.find(x => x.tgl === d.tgl);
+    if (k && k.masa !== d.masa) m.push(`Peta 2027 mencatat tanggal ini sebagai masa ${k.masa}.`);
+    const h = document.createElement('b'), u = document.createElement('ul');
+    h.textContent = m.length ? 'Periksa Dulu' : 'Isian lengkap. Cocokkan sekali lagi dengan warta sebelum diunggah.';
+    m.forEach(t => { const l = document.createElement('li'); l.textContent = t; u.append(l); });
+    $('periksa').replaceChildren(h, ...(m.length ? [u] : []));
+  }
+
+  let antre = 0;
+  async function gambar() {
+    const n = ++antre;
+    const f = fotoSendiri || await DESAIN.muat(ASET.foto[d.foto] || Object.values(ASET.foto)[0]);
+    if (n !== antre) return;
+    for (const r in JENIS) { kanvas[r].parentElement.hidden = !ada(r); if (ada(r)) await DESAIN.gambar(r, kanvas[r], d, f); if (n !== antre) return; }
+    $('judul').value = `🔴LIVE! ${DESAIN.kebaktian(d.nama)} | ${DESAIN.tanggal(d.tgl).teks} | ${d.jamLive} WITA`.toUpperCase();
+    periksa();
+  }
+  const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(d)); } catch (e) {} };
+  const dariPeta = () => { const k = window.KALENDER.find(x => x.tgl === d.tgl); if (k) { d.nama = k.nama; if (DESAIN.masa.includes(k.masa)) d.masa = k.masa; } };
+
+  F.addEventListener('input', e => {
+    const k = e.target.name; if (!k || (k === 'tgl' && !e.target.value)) return;
+    d[k] = e.target.type === 'range' ? +e.target.value : e.target.value;
+    if (k === 'tgl') { dariPeta(); keForm(); }
+    if (k === 'foto') { fotoSendiri = null; $('berkas').value = ''; d.zoom = 1; d.geserX = d.geserY = 50; keForm(); }
+    simpan(); gambar();
+  });
+  $('berkas').onchange = async e => {
+    const b = e.target.files[0]; if (!b) return;
+    const u = URL.createObjectURL(b);
+    try { fotoSendiri = await DESAIN.muat(u); d.zoom = 1; d.geserX = 50; d.geserY = 20; keForm(); $('ket-foto').textContent = 'Memakai foto: ' + b.name; gambar(); }
+    catch (x) { e.target.value = ''; $('ket-foto').textContent = 'Foto ini tidak bisa dibuka. Pakai JPG atau PNG. Foto HEIC dari iPhone perlu diubah dulu.'; }
+  };
+  $('baru').onclick = () => {
+    if (!confirm('Kosongkan isian dan lanjut ke kebaktian berikutnya?')) return;
+    const k = window.KALENDER.find(x => x.tgl > d.tgl);
+    if (k) d.tgl = k.tgl; dariPeta();
+    for (const x of ['tema','ayat','pelayanPagi','pelayanSore','umumJudul','umumBesar','umumIsi','agenda','dukaNama','dukaKet','dukaWafat','dukaLayanan']) d[x] = '';
+    d.jamLive = d.jamPagi = '07.00'; d.jamSore = '17.00';
+    keForm(); simpan(); gambar();
+  };
+  $('salin').onclick = async () => { $('judul').select(); try { await navigator.clipboard.writeText($('judul').value); } catch (e) { document.execCommand('copy'); } $('salin').textContent = 'Tersalin'; setTimeout(() => $('salin').textContent = 'Salin', 1500); };
+  $('semua').onclick = async () => { for (const r in JENIS) if (ada(r)) await unduh(r); };
+  keForm(); gambar();
+}
+</script>
+</body>
+</html>
