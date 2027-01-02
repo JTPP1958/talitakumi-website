@@ -166,3 +166,27 @@ section.menyusul .rubrik{padding:1.5rem 0}
 /* Nama gereja di HP: dipenggal di tempat yang wajar, supaya bisa lebih besar */
 .merek .baris-dua{display:inline;font-weight:inherit;color:inherit}
 @media(max-width:479px){.merek{font-size:.8125rem;line-height:1.25}.merek .baris-dua{display:block}}
+/* Sulur di pinggir halaman (sulur.js). Warnanya sengaja pudar: terlihat kalau dicari, tidak mengganggu kalau membaca */
+[data-sulur]{position:relative;isolation:isolate;--sulur:#A3B899;--daun:#C3D4BA}
+.kisah[data-sulur]{--sulur:#7A4636;--daun:#8A4A35}
+.kisah.terang[data-sulur]{--sulur:#A3B899;--daun:#C3D4BA}
+.sulur{position:absolute;top:0;z-index:-1;pointer-events:none;overflow:hidden;display:block}
+.sulur path{fill:none;stroke:var(--sulur);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sulur .batang{stroke-dasharray:1;stroke-dashoffset:1}
+.sulur .daun{fill:var(--daun);transform:scale(0);transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.sulur .daun.mekar{transform:none}
+.sulur .ikal{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease-out;stroke-width:1.15}
+.sulur .ikal.mekar{stroke-dashoffset:0}
+/* Pindah halaman: isi berganti lembut, bagian atas tetap di tempat */
+@view-transition{navigation:auto}
+header{view-transition-name:atas}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+/* Ajakan ke cerita lain di akhir artikel */
+.baca-juga{margin-top:3rem}
+.artikel .pintu,.ajakan .pintu{color:var(--tinta)}
+@media(hover:hover){.artikel .pintu:hover,.ajakan .pintu:hover{background:#F8D5BF}
+  .cerita .foto{transition:filter .3s}.cerita:hover .foto{filter:brightness(1.06)}
+  .tombol{transition:background .25s}.tombol:hover{background:#84331F}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.sulur path{transition:none!important}}
+@media print{.sulur{display:none}}
+.ukur-sulur .muncul{transform:none!important;transition:none!important}
