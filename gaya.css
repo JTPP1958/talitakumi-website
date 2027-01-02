@@ -243,3 +243,10 @@ header{view-transition-name:atas}
 /* Kalau jumlah penunjuk tidak pas, yang terakhir memenuhi barisnya */
 @media(min-width:600px) and (max-width:899px){.jalan li:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:900px){.jalan li:last-child:nth-child(3n+1){grid-column:1/-1}}
+
+/* Jalan pintas ke liturgi dan warta pekan ini, di layar pertama */
+.langsung{display:flex;gap:.75rem;margin-top:1.5rem}
+.langsung .tombol{justify-content:center;text-align:center;line-height:1.25;background:#FFF7F1;border-color:#FFF7F1;color:#84331F}
+@media(max-width:599px){.langsung .tombol{flex:1;padding:.5rem .6rem;min-height:52px}}
+@media(hover:hover){.langsung .tombol:hover{background:#FBE3D3}}
+@media(max-width:599px) and (max-height:640px){.utama .wadah{padding-top:2.5rem}}
